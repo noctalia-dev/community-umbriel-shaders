@@ -1,0 +1,9 @@
+publish = true
+name = "Silver Tinsel Overlay"
+description = "The automatic inward companion for Silver Tinsel."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "window/tinsel-silver-overlay/README.md"]
+uses = []
+tags = ["festival", "nature"]
+role = "companion"

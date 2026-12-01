@@ -1,0 +1,9 @@
+publish = true
+name = "Unicorn Parade Overlay"
+description = "The automatic inward companion for Unicorn Parade."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "window/unicorn-parade-overlay/README.md"]
+uses = []
+tags = ["festival", "nature"]
+role = "companion"

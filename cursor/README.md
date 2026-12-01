@@ -37,3 +37,7 @@
 ## Arcane-inspired family
 
 - [Powder Trail](arcane-powder-trail/): Arcane Inspired family preset.
+
+## Christmas family
+
+- [Snowflake Trail](snowflake-trail/): Six-armed ice crystals and occasional gold sparks drift from the pointer path and fade at rest.

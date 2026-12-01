@@ -574,3 +574,12 @@ These experimental presets encode colour differences as animated texture across 
 
 [Film Grain](screen/film-grain/) adds subtle animated grain across the output,
 retaining the older library preset originally intended as a visual-snow reading aid.
+
+## Christmas family
+
+The Christmas family offers [Fairy Lights](border/fairy-lights/),
+[Gold Tinsel](border/tinsel-gold/), [Silver Tinsel](border/tinsel-silver/),
+[Unicorn Parade](border/unicorn-parade/), [Snowflake Trail](cursor/snowflake-trail/)
+and [Christmas Snow](screen/christmas-snow/). Tinsel and Unicorn Parade include
+automatic inward companions. Family defaults select Gold Tinsel, Snowflake Trail
+and Christmas Snow; the independent window and animation slots remain available.

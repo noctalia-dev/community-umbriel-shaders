@@ -30,3 +30,7 @@ Experimental animated texture cues; select one screen preset at a time.
 | Preview | Effect | Description |
 | --- | --- | --- |
 | <img src="film-grain/preview.png" width="160" alt="Film Grain preview"> | [Film Grain](film-grain/) | Subtle animated grain, with extra strength near black and white; originally intended as a visual-snow reading aid. |
+
+## Christmas family
+
+- [Christmas Snow](christmas-snow/): Three sparse layers of falling snow cross the whole output.

@@ -1,0 +1,5 @@
+[include]
+files = ["shaders/community/cursor/snowflake-trail/effect.toml"]
+
+[effects]
+cursor = "christmas.snowflake-trail"

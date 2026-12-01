@@ -1,0 +1,9 @@
+publish = true
+name = "Gold Tinsel Overlay"
+description = "The automatic inward companion for Gold Tinsel."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "window/tinsel-gold-overlay/README.md"]
+uses = []
+tags = ["festival", "nature"]
+role = "companion"

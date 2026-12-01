@@ -1,0 +1,8 @@
+publish = true
+name = "Fairy Lights"
+description = "Red, green and warm-gold bulbs twinkle around the focused window."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/fairy-lights/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

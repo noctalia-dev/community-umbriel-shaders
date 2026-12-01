@@ -60,3 +60,5 @@
 - [Gold Tinsel Overlay](tinsel-gold-overlay/): The automatic inward companion for Gold Tinsel.
 - [Silver Tinsel Overlay](tinsel-silver-overlay/): The automatic inward companion for Silver Tinsel.
 - [Unicorn Parade Overlay](unicorn-parade-overlay/): The automatic inward companion for Unicorn Parade.
+- [Candy Cane Overlay](candy-cane-overlay/): The automatic inward companion for Candy Cane.
+- [Santa Corners Overlay](santa-corners-overlay/): The automatic inward companion for Santa Corners.

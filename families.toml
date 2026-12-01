@@ -181,8 +181,8 @@ tags = ["space"]
 [families.christmas]
 publish = true
 name = "Christmas"
-description = "Festive lights, gold and silver tinsel, unicorn presents, a snowflake cursor trail and whole-output snowfall."
-members = ["border/fairy-lights", "border/tinsel-gold", "border/tinsel-silver", "border/unicorn-parade", "cursor/snowflake-trail", "screen/christmas-snow", "window/tinsel-gold-overlay", "window/tinsel-silver-overlay", "window/unicorn-parade-overlay"]
+description = "Festive lights, gold and silver tinsel, unicorn presents, Santa faces, candy canes, a sleigh cursor, a snowflake trail and whole-output snowfall."
+members = ["border/fairy-lights", "border/tinsel-gold", "border/tinsel-silver", "border/unicorn-parade", "cursor/snowflake-trail", "screen/christmas-snow", "window/tinsel-gold-overlay", "window/tinsel-silver-overlay", "window/unicorn-parade-overlay", "cursor/santa-cursor", "border/candy-cane", "border/santa-corners", "window/candy-cane-overlay", "window/santa-corners-overlay"]
 tags = ["festival", "nature"]
 
 [families.christmas.defaults]

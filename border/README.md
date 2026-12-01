@@ -42,3 +42,5 @@
 - [Gold Tinsel](tinsel-gold/): Dense gold foil surrounds the focused window with a matching eight-pixel inner fringe.
 - [Silver Tinsel](tinsel-silver/): Cool silver foil surrounds the focused window with a matching eight-pixel inner fringe.
 - [Unicorn Parade](unicorn-parade/): Scarf-wearing unicorns gallop around a rainbow border and leave ribbon-wrapped presents.
+- [Candy Cane](candy-cane/): Glossy red-and-white stripes with little Santa faces peeking over the edge.
+- [Santa Corners](santa-corners/): Jolly Santa faces and mittens lean inward from all four corners.

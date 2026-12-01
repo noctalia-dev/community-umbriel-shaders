@@ -579,7 +579,9 @@ retaining the older library preset originally intended as a visual-snow reading 
 
 The Christmas family offers [Fairy Lights](border/fairy-lights/),
 [Gold Tinsel](border/tinsel-gold/), [Silver Tinsel](border/tinsel-silver/),
-[Unicorn Parade](border/unicorn-parade/), [Snowflake Trail](cursor/snowflake-trail/)
-and [Christmas Snow](screen/christmas-snow/). Tinsel and Unicorn Parade include
-automatic inward companions. Family defaults select Gold Tinsel, Snowflake Trail
+[Unicorn Parade](border/unicorn-parade/), [Snowflake Trail](cursor/snowflake-trail/),
+[Santa Cursor](cursor/santa-cursor/), [Candy Cane](border/candy-cane/),
+[Santa Corners](border/santa-corners/) and [Christmas Snow](screen/christmas-snow/).
+Tinsel, Unicorn Parade, Candy Cane and Santa Corners include automatic inward companions.
+Family defaults select Gold Tinsel, Snowflake Trail
 and Christmas Snow; the independent window and animation slots remain available.

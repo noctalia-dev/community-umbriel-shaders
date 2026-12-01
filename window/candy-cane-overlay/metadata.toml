@@ -1,0 +1,9 @@
+publish = true
+name = "Candy Cane Overlay"
+description = "Automatic inward companion for Candy Cane."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "window/candy-cane-overlay/README.md"]
+uses = []
+tags = ["festival", "nature"]
+role = "companion"

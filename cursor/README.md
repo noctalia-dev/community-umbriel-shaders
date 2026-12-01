@@ -41,3 +41,4 @@
 ## Christmas family
 
 - [Snowflake Trail](snowflake-trail/): Six-armed ice crystals and occasional gold sparks drift from the pointer path and fade at rest.
+- [Santa Cursor](santa-cursor/): Santa and two reindeer follow a curved snowy trail with delayed motion.

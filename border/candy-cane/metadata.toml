@@ -1,0 +1,8 @@
+publish = true
+name = "Candy Cane"
+description = "Glossy candy stripes with little Santa faces peeking over the window edge."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/candy-cane/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

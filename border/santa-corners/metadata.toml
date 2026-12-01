@@ -1,0 +1,8 @@
+publish = true
+name = "Santa Corners"
+description = "Rosy Santa faces and mittens peek in from the four window corners."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/santa-corners/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

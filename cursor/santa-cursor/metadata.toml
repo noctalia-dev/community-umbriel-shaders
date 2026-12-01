@@ -1,0 +1,8 @@
+publish = true
+name = "Santa Cursor"
+description = "A tiny Santa sleigh and two reindeer follow a short snowy pointer path."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "LICENSES/Noctalia-MIT.txt", "cursor/santa-cursor/README.md"]
+uses = ["effects.cursor"]
+tags = ["festival", "nature"]

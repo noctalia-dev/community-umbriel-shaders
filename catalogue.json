@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "3ae677854bb4fa309fd3bd9260a4a92a12a58920"
+    "revision": "cb8cfb4081b325a11570cc809dc715f02efde213"
   },
   "feature_definitions": {
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
@@ -4385,6 +4385,59 @@
       }
     },
     {
+      "id": "border/fairy-lights",
+      "path": "border/fairy-lights",
+      "name": "Fairy Lights",
+      "description": "Red, green and warm-gold bulbs twinkle around the focused window.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/fairy-lights/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.fairy-lights",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/fairy-lights/README.md",
+        "border/fairy-lights/effect.toml",
+        "border/fairy-lights/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/fairy-lights/preview.png",
+        "animation": "border/fairy-lights/preview.gif"
+      },
+      "readme": "border/fairy-lights/README.md",
+      "config_example": "border/fairy-lights/config.toml",
+      "activation": {
+        "include": [
+          "border/fairy-lights/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.fairy-lights"
+        }
+      }
+    },
+    {
       "id": "border/flowering-vine",
       "path": "border/flowering-vine",
       "name": "Flowering Vine",
@@ -5429,6 +5482,171 @@
         ],
         "settings": {
           "effects.border": "spectrum"
+        }
+      }
+    },
+    {
+      "id": "border/tinsel-gold",
+      "path": "border/tinsel-gold",
+      "name": "Gold Tinsel",
+      "description": "Dense gold foil surrounds the focused window with a matching eight-pixel inner fringe.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/tinsel-gold/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.tinsel-gold",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [
+        "window/tinsel-gold-overlay"
+      ],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/tinsel-gold/README.md",
+        "border/tinsel-gold/effect.toml",
+        "border/tinsel-gold/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/tinsel-gold/preview.png",
+        "animation": "border/tinsel-gold/preview.gif"
+      },
+      "readme": "border/tinsel-gold/README.md",
+      "config_example": "border/tinsel-gold/config.toml",
+      "activation": {
+        "include": [
+          "border/tinsel-gold/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.tinsel-gold"
+        }
+      }
+    },
+    {
+      "id": "border/tinsel-silver",
+      "path": "border/tinsel-silver",
+      "name": "Silver Tinsel",
+      "description": "Cool silver foil surrounds the focused window with a matching eight-pixel inner fringe.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/tinsel-silver/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.tinsel-silver",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [
+        "window/tinsel-silver-overlay"
+      ],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/tinsel-silver/README.md",
+        "border/tinsel-silver/effect.toml",
+        "border/tinsel-silver/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/tinsel-silver/preview.png",
+        "animation": "border/tinsel-silver/preview.gif"
+      },
+      "readme": "border/tinsel-silver/README.md",
+      "config_example": "border/tinsel-silver/config.toml",
+      "activation": {
+        "include": [
+          "border/tinsel-silver/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.tinsel-silver"
+        }
+      }
+    },
+    {
+      "id": "border/unicorn-parade",
+      "path": "border/unicorn-parade",
+      "name": "Unicorn Parade",
+      "description": "Scarf-wearing unicorns gallop around a rainbow border and leave ribbon-wrapped presents.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/unicorn-parade/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.unicorn-parade",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [
+        "window/unicorn-parade-overlay"
+      ],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/unicorn-parade/README.md",
+        "border/unicorn-parade/effect.toml",
+        "border/unicorn-parade/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/unicorn-parade/preview.png",
+        "animation": "border/unicorn-parade/preview.gif"
+      },
+      "readme": "border/unicorn-parade/README.md",
+      "config_example": "border/unicorn-parade/config.toml",
+      "activation": {
+        "include": [
+          "border/unicorn-parade/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.unicorn-parade"
         }
       }
     },
@@ -6675,6 +6893,59 @@
       }
     },
     {
+      "id": "cursor/snowflake-trail",
+      "path": "cursor/snowflake-trail",
+      "name": "Snowflake Trail",
+      "description": "Six-armed ice crystals and occasional gold sparks drift from the pointer path and fade at rest.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "cursor/snowflake-trail/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "cursor",
+      "preset": "christmas.snowflake-trail",
+      "uses": [
+        "effects.cursor"
+      ],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "cursor/snowflake-trail/README.md",
+        "cursor/snowflake-trail/effect.toml",
+        "cursor/snowflake-trail/shader.glsl"
+      ],
+      "preview": {
+        "image": "cursor/snowflake-trail/preview.png",
+        "animation": "cursor/snowflake-trail/preview.gif"
+      },
+      "readme": "cursor/snowflake-trail/README.md",
+      "config_example": "cursor/snowflake-trail/config.toml",
+      "activation": {
+        "include": [
+          "cursor/snowflake-trail/effect.toml"
+        ],
+        "settings": {
+          "effects.cursor": "christmas.snowflake-trail"
+        }
+      }
+    },
+    {
       "id": "cursor/solar-system",
       "path": "cursor/solar-system",
       "name": "Solar System",
@@ -7104,6 +7375,59 @@
         ],
         "settings": {
           "effects.screen": "arcane.undercity-atmosphere"
+        }
+      }
+    },
+    {
+      "id": "screen/christmas-snow",
+      "path": "screen/christmas-snow",
+      "name": "Christmas Snow",
+      "description": "Three sparse layers of falling snow cross the whole output.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "screen/christmas-snow/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "screen",
+      "preset": "christmas.christmas-snow",
+      "uses": [
+        "effects.screen"
+      ],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "screen/christmas-snow/README.md",
+        "screen/christmas-snow/effect.toml",
+        "screen/christmas-snow/shader.glsl"
+      ],
+      "preview": {
+        "image": "screen/christmas-snow/preview.png",
+        "animation": "screen/christmas-snow/preview.gif"
+      },
+      "readme": "screen/christmas-snow/README.md",
+      "config_example": "screen/christmas-snow/config.toml",
+      "activation": {
+        "include": [
+          "screen/christmas-snow/effect.toml"
+        ],
+        "settings": {
+          "effects.screen": "christmas.christmas-snow"
         }
       }
     },
@@ -9994,6 +10318,138 @@
           "effects.window": "window.speaker-ripple"
         }
       }
+    },
+    {
+      "id": "window/tinsel-gold-overlay",
+      "path": "window/tinsel-gold-overlay",
+      "name": "Gold Tinsel Overlay",
+      "description": "The automatic inward companion for Gold Tinsel.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/tinsel-gold-overlay/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "companion",
+      "kind": "window",
+      "preset": "christmas.tinsel-gold-overlay",
+      "uses": [],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/tinsel-gold-overlay/README.md",
+        "window/tinsel-gold-overlay/effect.toml",
+        "window/tinsel-gold-overlay/shader.glsl"
+      ],
+      "preview": {
+        "image": "window/tinsel-gold-overlay/preview.png",
+        "animation": null
+      },
+      "readme": "window/tinsel-gold-overlay/README.md",
+      "config_example": "window/tinsel-gold-overlay/config.toml",
+      "activation": null
+    },
+    {
+      "id": "window/tinsel-silver-overlay",
+      "path": "window/tinsel-silver-overlay",
+      "name": "Silver Tinsel Overlay",
+      "description": "The automatic inward companion for Silver Tinsel.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/tinsel-silver-overlay/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "companion",
+      "kind": "window",
+      "preset": "christmas.tinsel-silver-overlay",
+      "uses": [],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/tinsel-silver-overlay/README.md",
+        "window/tinsel-silver-overlay/effect.toml",
+        "window/tinsel-silver-overlay/shader.glsl"
+      ],
+      "preview": {
+        "image": "window/tinsel-silver-overlay/preview.png",
+        "animation": null
+      },
+      "readme": "window/tinsel-silver-overlay/README.md",
+      "config_example": "window/tinsel-silver-overlay/config.toml",
+      "activation": null
+    },
+    {
+      "id": "window/unicorn-parade-overlay",
+      "path": "window/unicorn-parade-overlay",
+      "name": "Unicorn Parade Overlay",
+      "description": "The automatic inward companion for Unicorn Parade.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/unicorn-parade-overlay/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "companion",
+      "kind": "window",
+      "preset": "christmas.unicorn-parade-overlay",
+      "uses": [],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/unicorn-parade-overlay/README.md",
+        "window/unicorn-parade-overlay/effect.toml",
+        "window/unicorn-parade-overlay/shader.glsl"
+      ],
+      "preview": {
+        "image": "window/unicorn-parade-overlay/preview.png",
+        "animation": null
+      },
+      "readme": "window/unicorn-parade-overlay/README.md",
+      "config_example": "window/unicorn-parade-overlay/config.toml",
+      "activation": null
     }
   ],
   "families": [
@@ -10197,6 +10653,47 @@
           "animation.windows_out.enabled": true,
           "effects.border": "beach-surf",
           "effects.cursor": "cursor.pond-wake"
+        }
+      }
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "description": "Festive lights, gold and silver tinsel, unicorn presents, a snowflake cursor trail and whole-output snowfall.",
+      "members": [
+        "border/fairy-lights",
+        "border/tinsel-gold",
+        "border/tinsel-silver",
+        "border/unicorn-parade",
+        "cursor/snowflake-trail",
+        "screen/christmas-snow",
+        "window/tinsel-gold-overlay",
+        "window/tinsel-silver-overlay",
+        "window/unicorn-parade-overlay"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "authors": [
+        "Barrulus"
+      ],
+      "preview": {
+        "image": null,
+        "animation": null
+      },
+      "readme": null,
+      "config_example": null,
+      "activation": {
+        "include": [
+          "border/tinsel-gold/effect.toml",
+          "cursor/snowflake-trail/effect.toml",
+          "screen/christmas-snow/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.tinsel-gold",
+          "effects.cursor": "christmas.snowflake-trail",
+          "effects.screen": "christmas.christmas-snow"
         }
       }
     },
@@ -12294,6 +12791,30 @@
       "bytes": 11697,
       "sha256": "09906afdaab289f8c3c811eb6c264f0f3449789d903848d6f3d03b01f006c213"
     },
+    "border/fairy-lights/README.md": {
+      "bytes": 3406,
+      "sha256": "6708d1201a9d072cc932c9a25f102da13d1336a2c195ec177ea2be28707c8bdf"
+    },
+    "border/fairy-lights/config.toml": {
+      "bytes": 117,
+      "sha256": "504a83b85eba93f271d7aa14a731b248c9c6ee75ffb112a5385eaf1265de285b"
+    },
+    "border/fairy-lights/effect.toml": {
+      "bytes": 122,
+      "sha256": "8d4cd2da7d19fc190b59f825775af474cf1aa5a3ee269a6303174c4b3aaf7a76"
+    },
+    "border/fairy-lights/preview.gif": {
+      "bytes": 282499,
+      "sha256": "a51bff3b8804ec4424150c8ffe40a6ba6142304b115ad09b504241bba98263d1"
+    },
+    "border/fairy-lights/preview.png": {
+      "bytes": 43127,
+      "sha256": "98fc76d6772c4316aea1cf7e0b2909b55c61a7d7d0ba4c57fca573b7a0d42a0d"
+    },
+    "border/fairy-lights/shader.glsl": {
+      "bytes": 7217,
+      "sha256": "042914a713139d3660296e43870d6002f86e3f000a1fe74beee48f2a556109c2"
+    },
     "border/flowering-vine/README.md": {
       "bytes": 6459,
       "sha256": "7995e6363d2a974944e8794ad9205941d017b74a9370254b2c3048068729f1ea"
@@ -12705,6 +13226,78 @@
     "border/spectrum/shader.glsl": {
       "bytes": 2493,
       "sha256": "edbde4fde75c9414fe63f7749d5b7c74f690d50abf7ca972dd25da621b30ed70"
+    },
+    "border/tinsel-gold/README.md": {
+      "bytes": 4253,
+      "sha256": "277333bde4952a3ea8fba51186b68251075e220876091958dc9fed2818e10b74"
+    },
+    "border/tinsel-gold/config.toml": {
+      "bytes": 115,
+      "sha256": "efd75cbb403c801bfc1534ce51532e7ef0ef714d85142ca2056261ca1e33bda9"
+    },
+    "border/tinsel-gold/effect.toml": {
+      "bytes": 231,
+      "sha256": "39aea62e77d4a98f5c6707558c4b1fa8e53447c2b6076fe2cefe9e9d9ce6a81f"
+    },
+    "border/tinsel-gold/preview.gif": {
+      "bytes": 1019992,
+      "sha256": "1ac9f0e171f31e0f3604352d864c19a3fa73ff6d1734432dcbabaff63606e4f8"
+    },
+    "border/tinsel-gold/preview.png": {
+      "bytes": 109417,
+      "sha256": "a49a5f6eff1293cd92a277fdb0de0edbbef9cbfe4c17a8f971dd6c1555430996"
+    },
+    "border/tinsel-gold/shader.glsl": {
+      "bytes": 6586,
+      "sha256": "04cdeae5c5937ad4c3a59955eb4ca7eb6ff9e3cdd409358048cf579fe4e542db"
+    },
+    "border/tinsel-silver/README.md": {
+      "bytes": 4267,
+      "sha256": "a85cc36b5666981ef249e558fbafea11bcb742a053f3ef178b920afac74a905a"
+    },
+    "border/tinsel-silver/config.toml": {
+      "bytes": 119,
+      "sha256": "b453c3e7fac659690aa68ddda2b580540b27deaddd6bd0d798cc636a20a93dca"
+    },
+    "border/tinsel-silver/effect.toml": {
+      "bytes": 237,
+      "sha256": "fd28556c65082c5334afe2a567bc7c94647d3ebbfc965d22af27a526328e7288"
+    },
+    "border/tinsel-silver/preview.gif": {
+      "bytes": 1041508,
+      "sha256": "94a3b5cf744c2abbf761ddcfaddcd4928e6d0ace5a546ebf0c360cfcf2e7cb6f"
+    },
+    "border/tinsel-silver/preview.png": {
+      "bytes": 110243,
+      "sha256": "c7691e134e24c372fb610e01b3e8e9670fb22aede4c3052cd4e094ae19ed0f8c"
+    },
+    "border/tinsel-silver/shader.glsl": {
+      "bytes": 6586,
+      "sha256": "f49e4953669e0e0747b9e85cd66a820fd00deccc40e0a57f0badea5d87e84770"
+    },
+    "border/unicorn-parade/README.md": {
+      "bytes": 5119,
+      "sha256": "277bb2d5ff9286faa088e995ea3d019ac477762941dfea1f3dd9b6f3cde5ac92"
+    },
+    "border/unicorn-parade/config.toml": {
+      "bytes": 121,
+      "sha256": "81f21a48d10736b5bc1d355a634393eba0e32fad03482798ea2c633293398000"
+    },
+    "border/unicorn-parade/effect.toml": {
+      "bytes": 240,
+      "sha256": "e2f04ba2286c4239f54d0c4d13f41bf3a753447c8e32d9f102555f220ec65de3"
+    },
+    "border/unicorn-parade/preview.gif": {
+      "bytes": 560453,
+      "sha256": "159dd97fa4f29124d553323aaf1335b4e0867ae4a73feb9cff804bb6c7caa243"
+    },
+    "border/unicorn-parade/preview.png": {
+      "bytes": 16075,
+      "sha256": "d3247503d2abdbbd2a0f9dd594a8811e45340f1127214daefd59433b27b29134"
+    },
+    "border/unicorn-parade/shader.glsl": {
+      "bytes": 10473,
+      "sha256": "d01035a847f74ecd981e2d5ae6ee6463fcecb096b7cb1733db94988e5d5846f0"
     },
     "cursor/arcane-powder-trail/README.md": {
       "bytes": 1447,
@@ -13194,6 +13787,30 @@
       "bytes": 227429,
       "sha256": "1fce9997a145a8751769c4c9eabbdc19d1082c3683beb5168f1468b919a7dd33"
     },
+    "cursor/snowflake-trail/README.md": {
+      "bytes": 3619,
+      "sha256": "c6bda85fd5f7850dc8edde32919d11487045b4d700676ce1a6800011a41b3aa0"
+    },
+    "cursor/snowflake-trail/config.toml": {
+      "bytes": 123,
+      "sha256": "ce9e5b9a440d4c5fd2127b82effc36bdc98281c0d128e5584de16b525014f1c2"
+    },
+    "cursor/snowflake-trail/effect.toml": {
+      "bytes": 96,
+      "sha256": "c8d21b9f231f7a740c219b831db30bef4374763719f43ce878da315a0096d709"
+    },
+    "cursor/snowflake-trail/preview.gif": {
+      "bytes": 231123,
+      "sha256": "4e24d745b027aa24308a3ec1014ccc3e359f16bc82c4566bab349cc718cce42e"
+    },
+    "cursor/snowflake-trail/preview.png": {
+      "bytes": 14641,
+      "sha256": "513059592d064b889baeec51b6c17daef14d8d5efd242c7f5e58d93da26bceed"
+    },
+    "cursor/snowflake-trail/shader.glsl": {
+      "bytes": 4172,
+      "sha256": "f45171ed65dfa12fe615a8ff61029ee1c4b3bdbe103f24871395bdf1ddee01d0"
+    },
     "cursor/solar-system/README.md": {
       "bytes": 4400,
       "sha256": "4cf74fdc07ad151d8b07ab7961bdb2b31a5df4eaf15a14f76ee6f77d7c9dec20"
@@ -13365,6 +13982,30 @@
     "screen/arcane-undercity-atmosphere/shader.glsl": {
       "bytes": 1779,
       "sha256": "ef516a257ea58e8e16e5dad833c513ddb64352ec2324936a464796bf0404df1c"
+    },
+    "screen/christmas-snow/README.md": {
+      "bytes": 3838,
+      "sha256": "3558a6eeec43ec3fa4325783242a57167655f5630526c6a220e7703c2819f1fb"
+    },
+    "screen/christmas-snow/config.toml": {
+      "bytes": 121,
+      "sha256": "e9aaa44a7f26d4b7fc6153fda96e0ae44e9cd9c9d7352e92c5840894120559a1"
+    },
+    "screen/christmas-snow/effect.toml": {
+      "bytes": 83,
+      "sha256": "1a01bc0bf7e74ee4617b95a4cb8a728c38bcd5a120a7bc0d4bd326efde86823a"
+    },
+    "screen/christmas-snow/preview.gif": {
+      "bytes": 176439,
+      "sha256": "0f0aaab1ecd6547d4ded07d4cc0980b9032f0661ed84f850c2bce6f14ee2f423"
+    },
+    "screen/christmas-snow/preview.png": {
+      "bytes": 8439,
+      "sha256": "7bf864998a1327fd9163294ae577aa0db7d6aeac81391737bac9b6a092696597"
+    },
+    "screen/christmas-snow/shader.glsl": {
+      "bytes": 3052,
+      "sha256": "36ee1c79bca6afcbd88e4f9bd01ce1075cff6d4919c127fbe04e11bf638df832"
     },
     "screen/cvd-deutan-alphabet/README.md": {
       "bytes": 2674,
@@ -14525,6 +15166,66 @@
     "window/speaker-ripple/shader.glsl": {
       "bytes": 4891,
       "sha256": "baf4383b34e987cbf5b22f298b0e19c2ac342cc621157c6f0bc974d36c6ae55c"
+    },
+    "window/tinsel-gold-overlay/README.md": {
+      "bytes": 1263,
+      "sha256": "177db41941f0201a8a7edc8312bbfb5ce9c6f2d01bd68c4ece2210c4dc385c40"
+    },
+    "window/tinsel-gold-overlay/config.toml": {
+      "bytes": 115,
+      "sha256": "efd75cbb403c801bfc1534ce51532e7ef0ef714d85142ca2056261ca1e33bda9"
+    },
+    "window/tinsel-gold-overlay/effect.toml": {
+      "bytes": 88,
+      "sha256": "72db099ca1098909fcafa29888adf07a6e3ad71e5037450bcc33e48b4685fcaf"
+    },
+    "window/tinsel-gold-overlay/preview.png": {
+      "bytes": 109417,
+      "sha256": "a49a5f6eff1293cd92a277fdb0de0edbbef9cbfe4c17a8f971dd6c1555430996"
+    },
+    "window/tinsel-gold-overlay/shader.glsl": {
+      "bytes": 6951,
+      "sha256": "c4f0a3181d7f084c9e9d2ca8093193198f6fd78f80b3eb579c3bf49aebf170d5"
+    },
+    "window/tinsel-silver-overlay/README.md": {
+      "bytes": 1271,
+      "sha256": "45ce37bafa4e3a66f0fcf4c44beba260acacebe3e1a904ab7e2b86c2a4785b55"
+    },
+    "window/tinsel-silver-overlay/config.toml": {
+      "bytes": 119,
+      "sha256": "b453c3e7fac659690aa68ddda2b580540b27deaddd6bd0d798cc636a20a93dca"
+    },
+    "window/tinsel-silver-overlay/effect.toml": {
+      "bytes": 90,
+      "sha256": "4fc36161405d67fbed09cc5744781743d15d70ce3fe1058a724c3d7246bbc2d1"
+    },
+    "window/tinsel-silver-overlay/preview.png": {
+      "bytes": 110243,
+      "sha256": "c7691e134e24c372fb610e01b3e8e9670fb22aede4c3052cd4e094ae19ed0f8c"
+    },
+    "window/tinsel-silver-overlay/shader.glsl": {
+      "bytes": 6951,
+      "sha256": "9017a9ac84445d0b612e558ed2561ad76254bbf137afefdd04f5b04544ade727"
+    },
+    "window/unicorn-parade-overlay/README.md": {
+      "bytes": 1275,
+      "sha256": "739892126d55e11f6729b24c0f0c90666df0d4cfcfdde497edfb822d6d387af5"
+    },
+    "window/unicorn-parade-overlay/config.toml": {
+      "bytes": 121,
+      "sha256": "81f21a48d10736b5bc1d355a634393eba0e32fad03482798ea2c633293398000"
+    },
+    "window/unicorn-parade-overlay/effect.toml": {
+      "bytes": 91,
+      "sha256": "401f59eb4b4260613f121a0960b75fad109ae7536ac6052b431d13214f432ba8"
+    },
+    "window/unicorn-parade-overlay/preview.png": {
+      "bytes": 16075,
+      "sha256": "d3247503d2abdbbd2a0f9dd594a8811e45340f1127214daefd59433b27b29134"
+    },
+    "window/unicorn-parade-overlay/shader.glsl": {
+      "bytes": 10918,
+      "sha256": "f850c9ccea6176e024e27e5d2456a70d4dd2b3d555f65936115397daf6e3c7f9"
     }
   }
 }

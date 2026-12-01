@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "cb8cfb4081b325a11570cc809dc715f02efde213"
+    "revision": "f90bedc2accae4349425e15a5306454eef661f64"
   },
   "feature_definitions": {
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
@@ -4175,6 +4175,61 @@
       }
     },
     {
+      "id": "border/candy-cane",
+      "path": "border/candy-cane",
+      "name": "Candy Cane",
+      "description": "Glossy candy stripes with little Santa faces peeking over the window edge.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/candy-cane/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.candy-cane",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [
+        "window/candy-cane-overlay"
+      ],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/candy-cane/README.md",
+        "border/candy-cane/effect.toml",
+        "border/candy-cane/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/candy-cane/preview.png",
+        "animation": null
+      },
+      "readme": "border/candy-cane/README.md",
+      "config_example": "border/candy-cane/config.toml",
+      "activation": {
+        "include": [
+          "border/candy-cane/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.candy-cane"
+        }
+      }
+    },
+    {
       "id": "border/cartoon-chase",
       "path": "border/cartoon-chase",
       "name": "Cartoon Chase",
@@ -5219,6 +5274,61 @@
         ],
         "settings": {
           "effects.border": "rainbow"
+        }
+      }
+    },
+    {
+      "id": "border/santa-corners",
+      "path": "border/santa-corners",
+      "name": "Santa Corners",
+      "description": "Rosy Santa faces and mittens peek in from the four window corners.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/santa-corners/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "border",
+      "preset": "christmas.santa-corners",
+      "uses": [
+        "effects.border"
+      ],
+      "dependencies": [
+        "window/santa-corners-overlay"
+      ],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "border/santa-corners/README.md",
+        "border/santa-corners/effect.toml",
+        "border/santa-corners/shader.glsl"
+      ],
+      "preview": {
+        "image": "border/santa-corners/preview.png",
+        "animation": null
+      },
+      "readme": "border/santa-corners/README.md",
+      "config_example": "border/santa-corners/config.toml",
+      "activation": {
+        "include": [
+          "border/santa-corners/effect.toml"
+        ],
+        "settings": {
+          "effects.border": "christmas.santa-corners"
         }
       }
     },
@@ -6623,6 +6733,61 @@
         ],
         "settings": {
           "effects.cursor": "cursor.rainbow-tunnel-bare"
+        }
+      }
+    },
+    {
+      "id": "cursor/santa-cursor",
+      "path": "cursor/santa-cursor",
+      "name": "Santa Cursor",
+      "description": "A tiny Santa sleigh and two reindeer follow a short snowy pointer path.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "LICENSES/Noctalia-MIT.txt",
+        "cursor/santa-cursor/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "cursor",
+      "preset": "christmas.santa-cursor",
+      "uses": [
+        "effects.cursor"
+      ],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "LICENSES/Noctalia-MIT.txt",
+        "cursor/santa-cursor/README.md",
+        "cursor/santa-cursor/effect.toml",
+        "cursor/santa-cursor/shader.glsl"
+      ],
+      "preview": {
+        "image": "cursor/santa-cursor/preview.png",
+        "animation": null
+      },
+      "readme": "cursor/santa-cursor/README.md",
+      "config_example": "cursor/santa-cursor/config.toml",
+      "activation": {
+        "include": [
+          "cursor/santa-cursor/effect.toml"
+        ],
+        "settings": {
+          "effects.cursor": "christmas.santa-cursor"
         }
       }
     },
@@ -8142,6 +8307,50 @@
           "effects.window": "beach-surf-overlay"
         }
       }
+    },
+    {
+      "id": "window/candy-cane-overlay",
+      "path": "window/candy-cane-overlay",
+      "name": "Candy Cane Overlay",
+      "description": "Automatic inward companion for Candy Cane.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/candy-cane-overlay/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "companion",
+      "kind": "window",
+      "preset": "christmas.candy-cane-overlay",
+      "uses": [],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/candy-cane-overlay/README.md",
+        "window/candy-cane-overlay/effect.toml",
+        "window/candy-cane-overlay/shader.glsl"
+      ],
+      "preview": {
+        "image": "window/candy-cane-overlay/preview.png",
+        "animation": null
+      },
+      "readme": "window/candy-cane-overlay/README.md",
+      "config_example": "window/candy-cane-overlay/config.toml",
+      "activation": null
     },
     {
       "id": "window/cartoon-chase-overlay",
@@ -9969,6 +10178,50 @@
       }
     },
     {
+      "id": "window/santa-corners-overlay",
+      "path": "window/santa-corners-overlay",
+      "name": "Santa Corners Overlay",
+      "description": "Automatic inward companion for Santa Corners.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/santa-corners-overlay/README.md"
+      ],
+      "tags": [
+        "festival",
+        "nature"
+      ],
+      "role": "companion",
+      "kind": "window",
+      "preset": "christmas.santa-corners-overlay",
+      "uses": [],
+      "dependencies": [],
+      "families": [
+        "christmas"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "window/santa-corners-overlay/README.md",
+        "window/santa-corners-overlay/effect.toml",
+        "window/santa-corners-overlay/shader.glsl"
+      ],
+      "preview": {
+        "image": "window/santa-corners-overlay/preview.png",
+        "animation": null
+      },
+      "readme": "window/santa-corners-overlay/README.md",
+      "config_example": "window/santa-corners-overlay/config.toml",
+      "activation": null
+    },
+    {
       "id": "window/scanlines",
       "path": "window/scanlines",
       "name": "Scanlines",
@@ -10659,7 +10912,7 @@
     {
       "id": "christmas",
       "name": "Christmas",
-      "description": "Festive lights, gold and silver tinsel, unicorn presents, a snowflake cursor trail and whole-output snowfall.",
+      "description": "Festive lights, gold and silver tinsel, unicorn presents, Santa faces, candy canes, a sleigh cursor, a snowflake trail and whole-output snowfall.",
       "members": [
         "border/fairy-lights",
         "border/tinsel-gold",
@@ -10669,7 +10922,12 @@
         "screen/christmas-snow",
         "window/tinsel-gold-overlay",
         "window/tinsel-silver-overlay",
-        "window/unicorn-parade-overlay"
+        "window/unicorn-parade-overlay",
+        "cursor/santa-cursor",
+        "border/candy-cane",
+        "border/santa-corners",
+        "window/candy-cane-overlay",
+        "window/santa-corners-overlay"
       ],
       "tags": [
         "festival",
@@ -12707,6 +12965,26 @@
       "bytes": 4212,
       "sha256": "0f8f1c3dfb5d713535d55aa7aaa43de365e236c99e5b64b05865f4097e00a795"
     },
+    "border/candy-cane/README.md": {
+      "bytes": 2110,
+      "sha256": "3d9b519f3af41a9f4b320538f179596258121b7103dcad8fe2e0d149f299f037"
+    },
+    "border/candy-cane/config.toml": {
+      "bytes": 113,
+      "sha256": "23b54f308eb8d8bbc78d281d3071ed71f3117ded5648c7aec451d062504c5853"
+    },
+    "border/candy-cane/effect.toml": {
+      "bytes": 228,
+      "sha256": "c24d4c41a02ad039b795dc39a87aa6a8cb1ff2a7798908013bae1030d65aebc4"
+    },
+    "border/candy-cane/preview.png": {
+      "bytes": 11275,
+      "sha256": "c70674e80af0c0597838c061db782e481e7bea2ad7798e5e5761fb56fa8e5f4a"
+    },
+    "border/candy-cane/shader.glsl": {
+      "bytes": 2907,
+      "sha256": "0b1b01fbc55a578991bdfbea891953e5b9912d7591b5a3d8b4a6ff5c8d5fc771"
+    },
     "border/cartoon-chase/README.md": {
       "bytes": 6653,
       "sha256": "845b229935717a73f5d0c3ff16a077db3eb6e1b0e625b901ee808762c72437f7"
@@ -13122,6 +13400,26 @@
     "border/rainbow/shader.glsl": {
       "bytes": 4304,
       "sha256": "317b008c392b4ec2dd8ab4ac0630bcad9cf710502dc5ba7ba0b13bf8f908a90d"
+    },
+    "border/santa-corners/README.md": {
+      "bytes": 2123,
+      "sha256": "f8f095e6c61eb9f0f525cc75c46142e4e3b037eaab62857b00cc99cdd507d9fa"
+    },
+    "border/santa-corners/config.toml": {
+      "bytes": 119,
+      "sha256": "43b3e30c929b40b20f71a00bf49c520a54e699df8020555caf8a1a55134eab5e"
+    },
+    "border/santa-corners/effect.toml": {
+      "bytes": 237,
+      "sha256": "6ce46e4b97737612b07b441deee426e99b82db2848605ee0a6fe4db077f3d94d"
+    },
+    "border/santa-corners/preview.png": {
+      "bytes": 17285,
+      "sha256": "d0322157dd68f891bd92906c91649c959492e7c3ab5435cd34f5ae9bad7cfdb5"
+    },
+    "border/santa-corners/shader.glsl": {
+      "bytes": 3045,
+      "sha256": "13d4325df39e2fe3545cfbbe935e957518bb612c54c242833e2705ea35e461c9"
     },
     "border/sentient-runner/README.md": {
       "bytes": 4728,
@@ -13686,6 +13984,26 @@
     "cursor/rainbow-tunnel/shader.glsl": {
       "bytes": 2053,
       "sha256": "aac3cd84f138589153b763b34ba503f9e75784c497a03dd9d7d2bdaefbc79a87"
+    },
+    "cursor/santa-cursor/README.md": {
+      "bytes": 2368,
+      "sha256": "e0f9413476403785d4080b1edfae47220129533826e12345209f3f412244fa35"
+    },
+    "cursor/santa-cursor/config.toml": {
+      "bytes": 117,
+      "sha256": "dcebbdc1ba03fb71536c498729017b241af8eade92c71621f953165a01f9df4f"
+    },
+    "cursor/santa-cursor/effect.toml": {
+      "bytes": 93,
+      "sha256": "980568ba53c60383c504bf1dcd76847edc20509d4ba5b70ca99ac1e20d0b27e2"
+    },
+    "cursor/santa-cursor/preview.png": {
+      "bytes": 9767,
+      "sha256": "ed3ea3b2e69d3803ed5b7910db273af03ceecc73cbdc19db8f7d5385b8be8948"
+    },
+    "cursor/santa-cursor/shader.glsl": {
+      "bytes": 7731,
+      "sha256": "67dfde3899a41faa8cadef28df72cc0fd08093f097afc7ac6206dc4d59229ae8"
     },
     "cursor/seeing-stars/README.md": {
       "bytes": 4186,
@@ -14286,6 +14604,26 @@
     "window/beach-surf-overlay/shader.glsl": {
       "bytes": 4371,
       "sha256": "3392bfeec48b1191232979ff3970ffa01852e06e93c04423604c84827185b95a"
+    },
+    "window/candy-cane-overlay/README.md": {
+      "bytes": 2119,
+      "sha256": "05107a4fc00b27f4a28514e05ee020aef9e37c4ef4eba1483d5efa472c5a1ee9"
+    },
+    "window/candy-cane-overlay/config.toml": {
+      "bytes": 113,
+      "sha256": "23b54f308eb8d8bbc78d281d3071ed71f3117ded5648c7aec451d062504c5853"
+    },
+    "window/candy-cane-overlay/effect.toml": {
+      "bytes": 87,
+      "sha256": "a1d3fac9b8c0d0395e8460eaf824cb3f150ad29f023004a90c98a0fde55a789f"
+    },
+    "window/candy-cane-overlay/preview.png": {
+      "bytes": 6389,
+      "sha256": "796639f8122e8b04dc01f256abe48067bf4331c4f43683a7f747c252d0451e5c"
+    },
+    "window/candy-cane-overlay/shader.glsl": {
+      "bytes": 3033,
+      "sha256": "3626de601bd594dade557cca8850cb8515c519b0876612e7bb135425c92c872a"
     },
     "window/cartoon-chase-overlay/README.md": {
       "bytes": 5204,
@@ -15022,6 +15360,26 @@
     "window/rorschach2/shader.glsl": {
       "bytes": 3054,
       "sha256": "bf418f81d653488c5393316d97a4e9a87eebd71e28a551902c8d45b4ecdef136"
+    },
+    "window/santa-corners-overlay/README.md": {
+      "bytes": 2146,
+      "sha256": "de7171ac7ed3ef1b614988cf7dfcdf3fc42c7fdc53c530f66d2ea69b10b3e084"
+    },
+    "window/santa-corners-overlay/config.toml": {
+      "bytes": 119,
+      "sha256": "43b3e30c929b40b20f71a00bf49c520a54e699df8020555caf8a1a55134eab5e"
+    },
+    "window/santa-corners-overlay/effect.toml": {
+      "bytes": 90,
+      "sha256": "b32c2f92cbec7b68a1a1aa62d16fe82fa5a3ecae493507bd334bc679abc0d5c5"
+    },
+    "window/santa-corners-overlay/preview.png": {
+      "bytes": 12327,
+      "sha256": "f3e25f92be2dabc6eacb3f98a4dcb505ac7cf670e3d3c87d48e7a5f299f76c0d"
+    },
+    "window/santa-corners-overlay/shader.glsl": {
+      "bytes": 3171,
+      "sha256": "06760f353e64f785d6f6cf0ee754b6ce469140d65deae362c922737989a01cec"
     },
     "window/scanlines/README.md": {
       "bytes": 3340,

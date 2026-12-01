@@ -1,0 +1,5 @@
+[include]
+files = ["shaders/community/border/santa-corners/effect.toml"]
+
+[effects]
+border = "christmas.santa-corners"

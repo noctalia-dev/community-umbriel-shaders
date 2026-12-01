@@ -1,0 +1,10 @@
+[include]
+files = ["../../window/santa-corners-overlay/effect.toml"]
+
+[effects.preset."christmas.santa-corners"]
+kind = "border"
+shader = "shader.glsl"
+padding = 40
+speed = 1.0
+animated = true
+overlay = "christmas.santa-corners-overlay"

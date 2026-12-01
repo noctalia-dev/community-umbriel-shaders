@@ -1,0 +1,3 @@
+[effects.preset."christmas.santa-corners-overlay"]
+kind = "window"
+shader = "shader.glsl"

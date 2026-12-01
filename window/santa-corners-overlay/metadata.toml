@@ -1,0 +1,9 @@
+publish = true
+name = "Santa Corners Overlay"
+description = "Automatic inward companion for Santa Corners."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "window/santa-corners-overlay/README.md"]
+uses = []
+tags = ["festival", "nature"]
+role = "companion"

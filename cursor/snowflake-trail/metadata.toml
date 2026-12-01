@@ -1,0 +1,8 @@
+publish = true
+name = "Snowflake Trail"
+description = "Six-armed ice crystals and occasional gold sparks drift from the pointer path and fade at rest."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "cursor/snowflake-trail/README.md"]
+uses = ["effects.cursor"]
+tags = ["festival", "nature"]

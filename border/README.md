@@ -35,3 +35,10 @@
 ## Arcane-inspired family
 
 - [Hextech Filament](arcane-hextech-filament/): Arcane Inspired family preset.
+
+## Christmas family
+
+- [Fairy Lights](fairy-lights/): Red, green and warm-gold bulbs twinkle around the focused window.
+- [Gold Tinsel](tinsel-gold/): Dense gold foil surrounds the focused window with a matching eight-pixel inner fringe.
+- [Silver Tinsel](tinsel-silver/): Cool silver foil surrounds the focused window with a matching eight-pixel inner fringe.
+- [Unicorn Parade](unicorn-parade/): Scarf-wearing unicorns gallop around a rainbow border and leave ribbon-wrapped presents.

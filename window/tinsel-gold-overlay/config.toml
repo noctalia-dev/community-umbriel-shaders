@@ -1,0 +1,5 @@
+[include]
+files = ["shaders/community/border/tinsel-gold/effect.toml"]
+
+[effects]
+border = "christmas.tinsel-gold"

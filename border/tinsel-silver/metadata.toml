@@ -1,0 +1,8 @@
+publish = true
+name = "Silver Tinsel"
+description = "Cool silver foil surrounds the focused window with a matching eight-pixel inner fringe."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/tinsel-silver/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

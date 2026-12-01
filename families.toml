@@ -177,3 +177,15 @@ tags = ["space"]
 [families.singularity.defaults]
 "effects.border" = "border/singularity-ring"
 "effects.cursor" = "cursor/singularity-cursor"
+
+[families.christmas]
+publish = true
+name = "Christmas"
+description = "Festive lights, gold and silver tinsel, unicorn presents, a snowflake cursor trail and whole-output snowfall."
+members = ["border/fairy-lights", "border/tinsel-gold", "border/tinsel-silver", "border/unicorn-parade", "cursor/snowflake-trail", "screen/christmas-snow", "window/tinsel-gold-overlay", "window/tinsel-silver-overlay", "window/unicorn-parade-overlay"]
+tags = ["festival", "nature"]
+
+[families.christmas.defaults]
+"effects.border" = "border/tinsel-gold"
+"effects.cursor" = "cursor/snowflake-trail"
+"effects.screen" = "screen/christmas-snow"

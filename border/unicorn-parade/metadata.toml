@@ -1,0 +1,8 @@
+publish = true
+name = "Unicorn Parade"
+description = "Scarf-wearing unicorns gallop around a rainbow border and leave ribbon-wrapped presents."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/unicorn-parade/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

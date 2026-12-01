@@ -1,0 +1,8 @@
+publish = true
+name = "Gold Tinsel"
+description = "Dense gold foil surrounds the focused window with a matching eight-pixel inner fringe."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "border/tinsel-gold/README.md"]
+uses = ["effects.border"]
+tags = ["festival", "nature"]

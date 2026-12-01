@@ -1,0 +1,3 @@
+[effects.preset."christmas.tinsel-silver-overlay"]
+kind = "window"
+shader = "shader.glsl"

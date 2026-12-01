@@ -1,0 +1,4 @@
+[effects.preset."christmas.snowflake-trail"]
+kind = "cursor"
+shader = "shader.glsl"
+radius = 64

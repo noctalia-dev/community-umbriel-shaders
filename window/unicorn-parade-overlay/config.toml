@@ -1,0 +1,5 @@
+[include]
+files = ["shaders/community/border/unicorn-parade/effect.toml"]
+
+[effects]
+border = "christmas.unicorn-parade"

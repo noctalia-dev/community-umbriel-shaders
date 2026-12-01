@@ -54,3 +54,9 @@
 ## Arcane-inspired family
 
 - [Painted Glass](arcane-painted-glass/): Arcane Inspired family preset.
+
+## Christmas family
+
+- [Gold Tinsel Overlay](tinsel-gold-overlay/): The automatic inward companion for Gold Tinsel.
+- [Silver Tinsel Overlay](tinsel-silver-overlay/): The automatic inward companion for Silver Tinsel.
+- [Unicorn Parade Overlay](unicorn-parade-overlay/): The automatic inward companion for Unicorn Parade.

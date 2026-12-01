@@ -1,0 +1,8 @@
+publish = true
+name = "Christmas Snow"
+description = "Three sparse layers of falling snow cross the whole output."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "screen/christmas-snow/README.md"]
+uses = ["effects.screen"]
+tags = ["festival", "nature"]

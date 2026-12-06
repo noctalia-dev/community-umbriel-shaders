@@ -1,0 +1,13 @@
+publish = false
+name = "Senbonzakura Pearl Sheen"
+description = "A luminous Sakura petal storm for window opening and closing animations inspired by Byakuya Kuchiki's Senbonzakura Kageyoshi from BLEACH."
+author = "MoonLazza"
+license = "MIT"
+notice_files = [
+    "LICENSES/MoonLazza-MIT.txt", "animation/senbonzakura/README.md"
+]
+
+uses = [
+    "animation.windows_in", "animation.windows_out"]
+tags = ["fantasy", "particles"]
+tested_on = ["846492cd3612"]

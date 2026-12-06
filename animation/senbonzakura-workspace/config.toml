@@ -1,0 +1,23 @@
+# Senbonzakura Kurohana — Clean Handoff
+#
+# Copy/merge these entries into your main:
+#   ~/.config/umbriel/config.toml
+#
+# Expected install location:
+#   ~/.config/umbriel/shaders/community/animation/senbonzakura-workspace/
+#
+# The include makes the preset available; the animation selector below enables it.
+# If [include] or [animation.workspaces] already exists, merge the values into
+# those existing tables instead of creating duplicate TOML tables.
+
+[include]
+files = [
+    "shaders/community/animation/senbonzakura-workspace/effect.toml",
+]
+
+[animation.workspaces]
+enabled = true
+style = "reveal"
+effect = "senbonzakura-workspace"
+duration_ms = 2200 #You can play with this, i think at 2200 looks fine.
+curve = "easeout"

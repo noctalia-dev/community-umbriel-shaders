@@ -1,0 +1,21 @@
+publish = false
+name = "Senbonzakura Kurohana Step Reveal"
+description = "A full-scene workspace transition with staggered diagonal Sakura cuts and Pearl Sheen petals inspired by Byakuya Kuchiki's Senbonzakura Kageyoshi from BLEACH"
+author = "MoonLazza"
+license = "MIT"
+notice_files = [
+    "LICENSES/MoonLazza-MIT.txt", "animation/senbonzakura-workspace/README.md"
+]
+
+uses = [
+    "animation.workspaces",
+]
+
+tags = ["fantasy", "particles"]
+tested_on = ["846492cd3612"]
+
+[requirements]
+features = ["workspace-reveal-full-scene"]
+
+[required_settings]
+"animation.workspaces.style" = "reveal"

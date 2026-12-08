@@ -21,6 +21,7 @@ The ten bold slot experiments below are unpublished (`publish = false`). Use loc
 | <img src="focus-ring-pulse/preview.png" width="160" alt="Focus ring pulse illustrative preview"> | [Focus ring pulse](focus-ring-pulse/) | Introductory `animation.border` effect. |
 | <img src="focus-desaturation/preview.png" width="160" alt="Focus desaturation illustrative preview"> | [Focus desaturation](focus-desaturation/) | Introductory `animation.dim_unfocused` effect. |
 | <img src="panel-glide/preview.png" width="160" alt="Panel glide illustrative preview"> | [Panel glide](panel-glide/) | Introductory `animation.layers` effect. |
+| <img src="scratchpad-drop/preview.png" width="160" alt="Scratchpad drop preview"> | [Scratchpad drop](scratchpad-drop/) | Top-to-bottom wipe on show and bottom-to-top wipe on hide for scratchpad windows. |
 | <img src="sky-manipulation/preview.png" width="160" alt="Sky Manipulation experimental preview"> | [Sky Manipulation (experimental)](sky-manipulation/) | `windows_in`/`windows_out`: A bowed, rippling fold of space swallows the window on close and unfolds it on open, with a chromatic crease and glowing strain lines. |
 | <img src="petal-scatter/preview.png" width="160" alt="Petal Scatter preview"> | [Petal Scatter](petal-scatter/) | A gust peels flower petals away as the window clears. |
 | <img src="petal-gather/preview.png" width="160" alt="Petal Gather preview"> | [Petal Gather](petal-gather/) | A curling breeze gathers flower petals along the opening window edge. |

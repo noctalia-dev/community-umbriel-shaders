@@ -1,0 +1,22 @@
+# Copy/merge these settings into ~/.config/umbriel/config.toml.
+# Do not replace your existing configuration or duplicate existing tables.
+
+[include]
+files = [
+  "shaders/community/animation/senbonzakura/effect.toml",
+]
+
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+effect = "senbonzakura"
+duration_ms = 740
+curve = "easeout"
+
+[animation.windows_out]
+enabled = true
+effect = "senbonzakura"
+duration_ms = 740
+curve = "ease"

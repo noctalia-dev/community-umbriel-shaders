@@ -101,7 +101,7 @@ void blood_wave(float seed, float along, float d, float perimeter, float inv_per
             float fine_phase = u * max(floor(perimeter / 90.0), 1.0) * tau - t * 1.6;
             float broad_phase = u * max(floor(perimeter / 240.0), 1.0) * tau - t * 0.7;
             float surface = base + max(sin(fine_phase) * 0.6 + sin(broad_phase) * 0.9, ooze);
-            float inner = 0.85 + 0.20 * sin(broad_phase + 1.2);
+            float inner = -2.0 * aa;                             // start under the client edge: no gap
             float body = smoothstep(inner - aa, inner + aa, d) * (1.0 - smoothstep(surface - aa, surface + aa, d));
             float depth = clamp((d - inner) / max(surface - inner, 1.0), 0.0, 1.0);
 
@@ -123,7 +123,7 @@ void blood_wave(float seed, float along, float d, float perimeter, float inv_per
         const vec3 drip_color = vec3(0.535, 0.03, 0.035);
         vec3 color_sum = blood * blood_alpha + drip_color * drips + vec3(0.5, 0.02, 0.03) * drip_glow;
         float total = blood_alpha + drips + drip_glow;
-        float envelope = smoothstep(0.0, 2.0 * aa, d) * (1.0 - smoothstep(max(extent - 2.0 * aa, 0.0), extent, d));
+        float envelope = (1.0 - smoothstep(max(extent - 2.0 * aa, 0.0), extent, d));
         return vec4(clamp(color_sum / max(total, 0.0001), 0.0, 1.0), clamp(total * envelope, 0.0, 1.0));
     }
     vec4 border(vec2 uv) {

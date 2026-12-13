@@ -1,0 +1,8 @@
+publish = false
+name = "Scratchpad drop"
+description = "Top-to-bottom wipe on show and bottom-to-top wipe on hide for scratchpad windows."
+author = "broli"
+license = "MIT"
+notice_files = ["LICENSES/broli-MIT.txt", "animation/scratchpad-drop/README.md"]
+uses = ["animation.scratchpad"]
+tags = ["minimal"]

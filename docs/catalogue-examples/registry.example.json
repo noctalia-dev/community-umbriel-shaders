@@ -707,8 +707,8 @@
       "sha256": "43ec122cc8a370c84d3c6054a0dd630097ca1e7883e6e6634033214b49d11188"
     },
     "border/heartbeat/shader.glsl": {
-      "bytes": 6905,
-      "sha256": "6f5764d2cb8ab509d2ba456d89005adb8a50151ebeeecbcb6164867f8bacb3cb"
+      "bytes": 6914,
+      "sha256": "8b00aa79561b814e9d01117cdba7197ca01f1322eeff6437e0d49361cebbca61"
     },
     "cursor/glow/README.md": {
       "bytes": 3768,

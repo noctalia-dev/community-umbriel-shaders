@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "b9c493b95bc25cc3c4d99ad2af0fcf3dd31c1fff"
+    "revision": "9abb3730d6626e04da01462114ac688fccf7192e"
   },
   "feature_definitions": {
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",

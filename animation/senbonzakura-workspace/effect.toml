@@ -1,0 +1,7 @@
+# Senbonzakura Kurohana — Clean Handoff
+# Umbriel workspace reveal preset.
+# Keep this file beside shader.glsl; the shader path is relative to this file.
+
+[effects.preset."senbonzakura-workspace"]
+kind = "animation"
+shader = "shader.glsl"

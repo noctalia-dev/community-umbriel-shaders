@@ -77,6 +77,8 @@ The ten bold slot experiments below are unpublished (`publish = false`). Use loc
 | <img src="workspace-wipe/preview.png" width="160" alt="Workspace Wipe preview"> | [workspace-wipe](workspace-wipe/) | A straight edge reveals the incoming scene along the workspace navigation axis. Requires full-scene workspace reveal. |
 | <img src="vampire-blood-wash/preview.png" width="160" alt="Vampire Blood Wash preview"> | [vampire-blood-wash](vampire-blood-wash/) | Glossy crimson blood washes across the full scene: top-left to bottom-right downwards, bottom-left to top-right upwards. Requires workspace `style = "reveal"`. |
 | <img src="blood-sweep/preview.png" width="160" alt="Blood Sweep preview"> | [blood-sweep](blood-sweep/) | Wave of blood sweeps across the screen during a workspace switch. Requires workspace `style = "reveal"`. |
+| <img src="senbonzakura-workspace/preview.png" width="160" alt="Senbonzakura Kurohana Step Reveal preview"> | [senbonzakura-workspace](senbonzakura-workspace/) | A full-scene workspace transition with eight staggered diagonal cuts, Sakura-pink edge lighting and a Pearl Sheen petal storm. Requires full-scene workspace reveal and workspace `style = "reveal"`. |
+| <img src="senbonzakura/preview.png" width="160" alt="Senbonzakura Pearl Sheen preview"> | [Senbonzakura Pearl Sheen](senbonzakura/) | A luminous Sakura petal storm reveals windows on opening and disperses in reverse on closing. |
 
 ## Arcane-inspired family
 

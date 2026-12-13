@@ -358,7 +358,7 @@ vec4 animation(vec2 uv) {
     vec3 roseCore = vec3(1.00, 0.40, 0.70);
     vec3 roseBloom = vec3(1.00, 0.58, 0.84);
     scene.rgb = mix(scene.rgb, roseCore, cuts.y * 0.66);
-    scene.rgb = min(scene.rgb + roseBloom * cuts.z * 0.10, vec3(1.0));
+    scene.rgb += roseBloom * cuts.z * 0.10;
 
     // The S5.9.5 Pearl Sheen petal generator is preserved without changes.
     float energyIn = smoothstep(0.0, 0.055, progress);

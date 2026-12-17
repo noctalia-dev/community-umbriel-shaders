@@ -7,7 +7,7 @@
 const int POINTER_SHAPE = 0;      // 0 = standard arrow, 1 = hollow triangle (Marathon style).
 const float POINTER_SIZE = 24.0;  // Match [input.cursor] size, in logical pixels.
 const float OPACITY = 0.50;       // 0..1, strength right behind the pointer.
-const float TRAIL = 0.025;        // Seconds of movement covered by the blur; 0.010..0.150.
+const float TRAIL = 0.0565;       // Seconds of movement covered by the blur; 0.010..0.150.
 const float MIN_SPEED = 1100.0;   // Logical pixels per second; slower movement draws no blur. 0 = always.
 
 const float COVER = 10.0 / 32.0;  // Travel covered by one copy, as a fraction of POINTER_SIZE.

@@ -1,6 +1,6 @@
 # Pointer Smear
 
-Camera-style motion blur for the pointer: fading copies of a pointer shape cover its last 25 milliseconds of fast movement. Slow movement draws nothing.
+Camera-style motion blur for the pointer: fading copies of a pointer shape cover its last 57 milliseconds of fast movement. Slow movement draws nothing.
 
 ![Preview of Pointer Smear](preview.png)
 
@@ -19,7 +19,7 @@ Edit the constants at the top of [shader.glsl](shader.glsl); saving reloads the 
 | `POINTER_SHAPE` | `0` | `0` draws a standard black arrow with a white outline, `1` a hollow triangle in the style of the Marathon cursor themes. |
 | `POINTER_SIZE` | `24.0` | Set to your `[input.cursor] size`, in logical pixels. |
 | `OPACITY` | `0.50` | Strength right behind the pointer, 0 to 1. |
-| `TRAIL` | `0.025` | Seconds of movement covered; use 0.010 to 0.150. |
+| `TRAIL` | `0.0565` | Seconds of movement covered; use 0.010 to 0.150. |
 | `MIN_SPEED` | `1100.0` | Logical pixels per second below which nothing is drawn; `0` always draws. |
 
 `radius = 72` in [effect.toml](effect.toml) pads the path; raise it for pointers larger than about 48 pixels.

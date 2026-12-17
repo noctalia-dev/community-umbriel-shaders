@@ -11,6 +11,7 @@ const float LIFE = 0.600;              // Gone by here; stay below the two-secon
 
 // Shape, in logical pixels.
 const float WIDTH = 6.7;               // Thickest part of the stroke.
+const float MAX_LENGTH = 700.0; // Longest trail along the path; its last part thins and fades.
 const float WIDTH_TAIL = 1.8; 		   // Thickness as it disappears.
 
 // Colour. Red is added to what is underneath, up to LEVEL; green and blue pass through.
@@ -19,16 +20,18 @@ const float LEVEL = 0.79;    	 	   // Brightest red the thread reaches, 0..1.
 const float FADE_CURVE = 2.0;		   // 1 = linear fade; higher drops off sooner.
 const float LIGHT_COVER = 0.6;		   // Adding red to white is invisible, so cover light areas instead; 0 = pure add.
 
-const float MAX_JUMP = 2000.0; 		   // Longer gaps between samples are treated as pointer warps.
+const float MAX_JUMP = 2000.0; // Longer gaps between samples are treated as pointer warps.
 const int PIECES = 6;
 
-// Intensity left at distance d from a point of the given age.
-float threadCoverage(float d, float age) {
-    if (age <= FADE_IN_START || age >= LIFE) {
+// Intensity left at distance d from a point of the given age, with `behind` logical pixels
+// of path between it and the pointer.
+float threadCoverage(float d, float age, float behind) {
+    if (age <= FADE_IN_START || age >= LIFE || behind >= MAX_LENGTH) {
         return 0.0;
     }
     float grow = smoothstep(FADE_IN_START, FADE_IN_END, age);
     float left = 1.0 - clamp((age - HOLD_END) / (LIFE - HOLD_END), 0.0, 1.0);
+    left = min(left, 1.0 - smoothstep(0.6, 1.0, behind / MAX_LENGTH));
     float width = mix(WIDTH_TAIL, WIDTH, min(left, grow));
     float scale = max(umbriel_scale, 0.01);
     float edge = clamp((0.5 * width - d) * scale + 0.5, 0.0, min(1.0, width * scale));
@@ -47,12 +50,12 @@ vec2 arcTangent(vec2 into, vec2 out_, vec2 chord, float span) {
 
 // Curve from p1 to p2; p0 and p3 are its neighbours (repeated at the ends).
 // Rising coverage is added once per pass, so joints stay even and crossings build up.
-void threadSegment(vec2 here, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout float total, inout float last) {
+void threadSegment(vec2 here, vec4 p0, vec4 p1, vec4 p2, vec4 p3, float behind, inout float total, inout float last) {
     vec2 a = p1.xy * umbriel_size;
     vec2 b = p2.xy * umbriel_size;
     vec2 chord = b - a;
     float span = length(chord);
-    if (p2.z >= LIFE || p1.z <= FADE_IN_START || span < 0.05 || span > MAX_JUMP) {
+    if (p2.z >= LIFE || behind - span >= MAX_LENGTH || p1.z <= FADE_IN_START || span < 0.05 || span > MAX_JUMP) {
         last = 0.0;
         return;
     }
@@ -80,8 +83,9 @@ void threadSegment(vec2 here, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout float to
         vec2 piece = point - previous;
         vec2 rel = here - previous;
         float u = clamp(dot(rel, piece) / max(dot(piece, piece), 0.0001), 0.0, 1.0);
-        float age = mix(ageStart, p2.z, (float(j) - 1.0 + u) / float(PIECES));
-        float now = threadCoverage(length(rel - piece * u), age);
+        float along = (float(j) - 1.0 + u) / float(PIECES);
+        float age = mix(ageStart, p2.z, along);
+        float now = threadCoverage(length(rel - piece * u), age, behind - span * along);
         total += max(0.0, now - last);
         last = now;
         previous = point;
@@ -94,6 +98,15 @@ vec4 cursor(vec2 uv) {
         return source;
     }
     vec2 here = uv * umbriel_size;
+    // Path length between the segment being drawn and the pointer.
+    float behind = 0.0;
+    vec4 newer = umbriel_pointer_path[0];
+    for (int k = 1; k < 64; ++k) {
+        if (k < umbriel_pointer_count) {
+            behind += length((umbriel_pointer_path[k].xy - newer.xy) * umbriel_size);
+            newer = umbriel_pointer_path[k];
+        }
+    }
     float total = 0.0;
     float last = 0.0;
     // Sliding window over the samples, oldest first: p0..p3 = samples k-3..k.
@@ -114,11 +127,12 @@ vec4 cursor(vec2 uv) {
             p2 = p3;
             p3 = next;
             if (k >= 2) {
-                threadSegment(here, p0, p1, p2, p3, total, last);
+                threadSegment(here, p0, p1, p2, p3, behind, total, last);
+                behind -= length((p2.xy - p1.xy) * umbriel_size);
             }
         }
     }
-    threadSegment(here, p1, p2, p3, p3, total, last);
+    threadSegment(here, p1, p2, p3, p3, behind, total, last);
     float amount = clamp(total, 0.0, 1.0);
     if (amount <= 0.0) {
         return source;

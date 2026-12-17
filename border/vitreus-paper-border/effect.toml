@@ -1,0 +1,10 @@
+[include]
+files = ["../../window/vitreus-paper-overlay/effect.toml"]
+
+[effects.preset."vitreus-paper-border"]
+kind = "border"
+shader = "shader.glsl"
+padding = 28
+palette = true
+animated = false
+overlay = "vitreus-paper-overlay"

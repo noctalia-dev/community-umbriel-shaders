@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Cyber Border"
+description = "A neon HUD frame with corner brackets, a tick ruler and a blinking terminal readout around the focused window."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "border/vitreus-cyber-border/README.md"]
+uses = ["effects.border"]
+tags = ["circuit", "glow"]
+role = "effect"

@@ -32,6 +32,12 @@
 | <img src="somethings-watching/preview.png" width="160" alt="Something’s Watching preview"> | [somethings-watching](somethings-watching/) | Twisting vines, growing jack-o’-lanterns, blinking cat eyes and three marching skeletons, spanning the frame and inward overlay. |
 | <img src="singularity-ring/preview.png" width="160" alt="Singularity Ring preview"> | [Singularity Ring](singularity-ring/) | A singularity's corona boils along the focused window's edge, its disc's rim and plasma just inside; swells with audio when a feed is present. |
 
+| <img src="vitreus-uwu-border/preview.png" width="160" alt="Vitreus UwU Border preview"> | [Vitreus UwU Border](vitreus-uwu-border/) | Cat ears, a grape ring, twinkling stars, whiskers and a pink offset shadow around the focused window. |
+| <img src="vitreus-proxy-border/preview.png" width="160" alt="Vitreus Proxy Border preview"> | [Vitreus Proxy Border](vitreus-proxy-border/) | A slanted near-black slab with a pale outline and a hard blue offset edge around the focused window. |
+| <img src="vitreus-retro-border/preview.png" width="160" alt="Vitreus Retro Border preview"> | [Vitreus Retro Border](vitreus-retro-border/) | Moulded putty plastic, a deep offset shadow and a red console tab around the focused window. |
+| <img src="vitreus-cyber-border/preview.png" width="160" alt="Vitreus Cyber Border preview"> | [Vitreus Cyber Border](vitreus-cyber-border/) | A neon HUD frame with corner brackets, a tick ruler and a blinking terminal readout around the focused window. |
+| <img src="vitreus-paper-border/preview.png" width="160" alt="Vitreus Paper Border preview"> | [Vitreus Paper Border](vitreus-paper-border/) | A worn cream sheet with a torn deckled fringe, rubbed brown edges, stains and washi tape around the focused window. |
+
 ## Arcane-inspired family
 
 - [Hextech Filament](arcane-hextech-filament/): Arcane Inspired family preset.

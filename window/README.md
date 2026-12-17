@@ -51,6 +51,12 @@
 | <img src="music-smoke/preview.png" width="160" alt="Music Smoke preview"> | [music-smoke](music-smoke/) | Audio-reactive rising smoke; silence restores the sampled window. |
 | <img src="singularity-inner/preview.png" width="160" alt="Singularity Inner preview"> | [Singularity Inner](singularity-inner/) | The inner-window half of the singularity-ring border: the disc's rim gradient and boiling plasma along the window edge. |
 
+| <img src="vitreus-uwu-overlay/preview.png" width="160" alt="Vitreus UwU Overlay preview"> | [Vitreus UwU Overlay](vitreus-uwu-overlay/) | Bobbing hearts and a grape-outlined paw trail inside the window, companion to the Vitreus UwU border. |
+| <img src="vitreus-proxy-overlay/preview.png" width="160" alt="Vitreus Proxy Overlay preview"> | [Vitreus Proxy Overlay](vitreus-proxy-overlay/) | A yellow-and-black hazard-stripe rail inside the window bottom, companion to the Vitreus Proxy border. |
+| <img src="vitreus-retro-overlay/preview.png" width="160" alt="Vitreus Retro Overlay preview"> | [Vitreus Retro Overlay](vitreus-retro-overlay/) | Cassette grip slots and a slotted screw inside the window corners, companion to the Vitreus Retro border. |
+| <img src="vitreus-cyber-overlay/preview.png" width="160" alt="Vitreus Cyber Overlay preview"> | [Vitreus Cyber Overlay](vitreus-cyber-overlay/) | Falling columns of tiny digit glyphs and faint scanlines inside the window, companion to the Vitreus Cyber border. |
+| <img src="vitreus-paper-overlay/preview.png" width="160" alt="Vitreus Paper Overlay preview"> | [Vitreus Paper Overlay](vitreus-paper-overlay/) | Edge wear, fibres, stains and washi tape continuing the worn Paper sheet inside the window, companion to the Vitreus Paper border. |
+
 ## Arcane-inspired family
 
 - [Painted Glass](arcane-painted-glass/): Arcane Inspired family preset.

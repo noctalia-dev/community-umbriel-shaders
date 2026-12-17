@@ -1,0 +1,4 @@
+[effects.preset."vitreus-proxy-overlay"]
+kind = "window"
+shader = "shader.glsl"
+palette = true

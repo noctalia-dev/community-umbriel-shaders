@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Paper Border"
+description = "A worn cream sheet with a torn deckled fringe, rubbed brown edges, stains and washi tape around the focused window."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "border/vitreus-paper-border/README.md"]
+uses = ["effects.border"]
+tags = ["texture"]
+role = "effect"

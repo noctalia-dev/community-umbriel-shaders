@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Proxy Border"
+description = "A slanted near-black slab with a pale outline and a hard blue offset edge around the focused window."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "border/vitreus-proxy-border/README.md"]
+uses = ["effects.border"]
+tags = ["geometric"]
+role = "effect"

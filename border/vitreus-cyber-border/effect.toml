@@ -1,0 +1,10 @@
+[include]
+files = ["../../window/vitreus-cyber-overlay/effect.toml"]
+
+[effects.preset."vitreus-cyber-border"]
+kind = "border"
+shader = "shader.glsl"
+padding = 32
+palette = true
+animated = true
+overlay = "vitreus-cyber-overlay"

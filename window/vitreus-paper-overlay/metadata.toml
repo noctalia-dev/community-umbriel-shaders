@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Paper Overlay"
+description = "Edge wear, fibres, stains and washi tape continuing the worn Paper sheet inside the window, companion to the Vitreus Paper border."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "window/vitreus-paper-overlay/README.md"]
+uses = ["effects.window"]
+tags = ["texture"]
+role = "companion"

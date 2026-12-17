@@ -1,0 +1,12 @@
+[include]
+files = ["../../window/vitreus-uwu-overlay/effect.toml"]
+
+[effects.preset."vitreus-uwu-border"]
+kind = "border"
+shader = "shader.glsl"
+padding = 48
+overlay = "vitreus-uwu-overlay"
+palette = true
+# Twinkling stars and bobbing hearts follow the border clock.
+animated = true
+speed = 1.0

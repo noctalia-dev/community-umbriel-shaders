@@ -1,0 +1,11 @@
+[include]
+files = ["../../window/vitreus-proxy-overlay/effect.toml"]
+
+[effects.preset."vitreus-proxy-border"]
+kind = "border"
+shader = "shader.glsl"
+padding = 24
+palette = true
+# Proxy is a static combat HUD: no twinkle, no wobble.
+animated = false
+overlay = "vitreus-proxy-overlay"

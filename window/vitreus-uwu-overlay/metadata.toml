@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus UwU Overlay"
+description = "Bobbing hearts and a grape-outlined paw trail inside the window, companion to the Vitreus UwU border."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "window/vitreus-uwu-overlay/README.md"]
+uses = ["effects.window"]
+tags = ["playful", "colourful"]
+role = "companion"

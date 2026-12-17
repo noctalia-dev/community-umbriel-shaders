@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Retro Overlay"
+description = "Cassette grip slots and a slotted screw inside the window corners, companion to the Vitreus Retro border."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "window/vitreus-retro-overlay/README.md"]
+uses = ["effects.window"]
+tags = ["retro", "geometric"]
+role = "companion"

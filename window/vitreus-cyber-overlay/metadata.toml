@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Cyber Overlay"
+description = "Falling columns of tiny digit glyphs and faint scanlines inside the window, companion to the Vitreus Cyber border."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "window/vitreus-cyber-overlay/README.md"]
+uses = ["effects.window"]
+tags = ["circuit", "glow"]
+role = "companion"

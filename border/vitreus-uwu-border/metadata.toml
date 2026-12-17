@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus UwU Border"
+description = "Cat ears, a grape ring, twinkling stars, whiskers and a pink offset shadow around the focused window."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "border/vitreus-uwu-border/README.md"]
+uses = ["effects.border"]
+tags = ["playful", "colourful"]
+role = "effect"

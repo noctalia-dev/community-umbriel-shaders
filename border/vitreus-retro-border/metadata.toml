@@ -1,0 +1,9 @@
+publish = false
+name = "Vitreus Retro Border"
+description = "Moulded putty plastic, a deep offset shadow and a red console tab around the focused window."
+author = "XimoCP"
+license = "MIT"
+notice_files = ["LICENSES/XimoCP-MIT.txt", "border/vitreus-retro-border/README.md"]
+uses = ["effects.border"]
+tags = ["retro", "geometric"]
+role = "effect"

@@ -1,0 +1,10 @@
+[include]
+files = ["../../window/vitreus-retro-overlay/effect.toml"]
+
+[effects.preset."vitreus-retro-border"]
+kind = "border"
+shader = "shader.glsl"
+padding = 32
+palette = true
+animated = false
+overlay = "vitreus-retro-overlay"

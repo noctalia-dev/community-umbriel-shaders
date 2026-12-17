@@ -1,0 +1,11 @@
+publish = false
+name = "Sandevistan"
+description = "Fast movement leaves frozen, colour-shifting copies of the pointer under a murky green filter."
+author = "SKAND9337"
+license = "MIT"
+notice_files = ["LICENSES/SKAND9337-MIT.txt", "cursor/sandevistan/README.md"]
+uses = ["effects.cursor"]
+tags = ["colourful", "retro"]
+
+[requirements]
+features = ["cursor-pointer-history"]

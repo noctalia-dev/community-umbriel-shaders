@@ -1,0 +1,4 @@
+[effects.preset."cursor.sandevistan"]
+kind = "cursor"
+shader = "shader.glsl"
+radius = 72

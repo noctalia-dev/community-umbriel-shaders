@@ -1,0 +1,4 @@
+[effects.preset."cursor.crimson-thread"]
+kind = "cursor"
+shader = "shader.glsl"
+radius = 64

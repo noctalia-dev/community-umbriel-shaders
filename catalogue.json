@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "9abb3730d6626e04da01462114ac688fccf7192e"
+    "revision": "97984c3e37e37bdf92011a177957bb32f751b53c"
   },
   "feature_definitions": {
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
@@ -12862,8 +12862,8 @@
       "sha256": "87fb6944749b8f584515c6deef38153707732f1ebf4e1dd64f4f581d6ca179d5"
     },
     "animation/workspace-wipe/README.md": {
-      "bytes": 3210,
-      "sha256": "1ee3fa9224060baf6dc2268250556288aba8d3dad612fe5fe9ea48e4669abcbd"
+      "bytes": 3584,
+      "sha256": "9b7d69b08ca83cc98b2326142e041117ada6b7f753c32b6a91bab160b417ac6d"
     },
     "animation/workspace-wipe/config.toml": {
       "bytes": 277,
@@ -12882,8 +12882,8 @@
       "sha256": "500c5ff01e4ace20d4e47ace92c8505bf950defd413557a8bda31620711f8830"
     },
     "animation/workspace-wipe/shader.glsl": {
-      "bytes": 631,
-      "sha256": "be5bccb52f4a512805fbb4f17198640a00ca42a5d10e237c583b00752d11afa2"
+      "bytes": 794,
+      "sha256": "5bc06d7bc4c9c320a25160384afbcf397351a5731b3b17f297492e8252752e46"
     },
     "border/accent-pulse/README.md": {
       "bytes": 6952,

@@ -1,4 +1,4 @@
-publish = false
+publish = true
 name = "Crimson Thread"
 description = "A thin red thread forms just behind the pointer, swells, then thins and fades within about half a second."
 author = "SKAND9337"

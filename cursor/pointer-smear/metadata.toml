@@ -1,4 +1,4 @@
-publish = false
+publish = true
 name = "Pointer Smear"
 description = "Camera-style motion blur made of fading pointer copies, drawn only during fast movement."
 author = "SKAND9337"

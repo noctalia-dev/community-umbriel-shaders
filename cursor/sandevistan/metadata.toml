@@ -1,4 +1,4 @@
-publish = false
+publish = true
 name = "Sandevistan"
 description = "Fast movement leaves frozen, colour-shifting copies of the pointer under a murky green filter."
 author = "SKAND9337"

@@ -1,6 +1,6 @@
 # Crimson Thread
 
-A thin red thread that forms just behind the pointer, swells to about five pixels, then thins and fades within roughly half a second. Recreates a Windows live-wallpaper mouse trail from a screen recording.
+A thin red thread that forms just behind the pointer, swells to about seven pixels, then thins and fades within roughly half a second. Recreates a Windows live-wallpaper mouse trail from a screen recording.
 
 ![Synthetic preview of Crimson Thread](preview.png)
 
@@ -16,14 +16,14 @@ Edit the constants at the top of [shader.glsl](shader.glsl); saving reloads the 
 
 | Constant | Default | Meaning |
 | --- | --- | --- |
-| `FADE_IN_START`, `FADE_IN_END` | `0.048`, `0.117` | Gap behind the pointer and time to full strength, in seconds. Use `0.0` and `0.02` to attach the thread to the pointer. |
+| `FADE_IN_START`, `FADE_IN_END` | `0.033`, `0.117` | Gap behind the pointer and time to full strength, in seconds. Use `0.0` and `0.02` to attach the thread to the pointer. |
 | `HOLD_END`, `LIFE` | `0.138`, `0.600` | When fading starts and ends, in seconds. Keep `LIFE` below 2. |
-| `WIDTH`, `WIDTH_TAIL` | `4.7`, `1.8` | Thickest and thinnest stroke, in logical pixels. |
+| `WIDTH`, `WIDTH_TAIL` | `6.7`, `1.8` | Thickest and thinnest stroke, in logical pixels. |
 | `MAX_LENGTH` | `700.0` | Longest trail in logical pixels along the path; its last part thins and fades. |
 | `STRENGTH` | `0.93` | Peak opacity, 0 to 1. |
-| `LEVEL` | `0.70` | Brightest red reached, 0 to 1. The source wallpaper was dimmed to 70%; use `1.0` for a brighter red. |
-| `FADE_CURVE` | `1.4` | 1 fades linearly; higher drops off sooner. |
-| `LIGHT_COVER` | `1.0` | Paints over light backgrounds, where added red would be invisible. `0` is purely additive. |
+| `LEVEL` | `0.79` | Brightest red reached, 0 to 1. Use `1.0` for a brighter red. |
+| `FADE_CURVE` | `2.0` | 1 fades linearly; higher drops off sooner. |
+| `LIGHT_COVER` | `0.6` | Paints over light backgrounds, where added red would be invisible. `0` is purely additive. |
 
 `radius = 64` in [effect.toml](effect.toml) pads the path; raise it if a much larger `WIDTH` gets clipped.
 

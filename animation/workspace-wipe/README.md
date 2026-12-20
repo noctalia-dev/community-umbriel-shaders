@@ -2,6 +2,12 @@
 
 A straight edge reveals the incoming scene along the workspace navigation axis.
 
+The incoming workspace is revealed from its side of the layout: bottom to top
+for the next vertical workspace, right to left for the next horizontal workspace,
+and the reverse for the previous workspace. This follows native slide direction.
+Umbriel applies natural scrolling before supplying `umbriel_workspace_axis`, so
+the shader needs no separate natural-scroll toggle.
+
 ![Workspace Wipe compositor preview](preview.png)
 
 [Animated full-scene preview](preview.gif), sampled from a private headless

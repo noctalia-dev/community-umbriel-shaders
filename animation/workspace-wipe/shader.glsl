@@ -12,6 +12,8 @@ vec4 animation(vec2 uv) {
     if (p <= 0.0) return umbriel_sample(uv);
     if (p >= 1.0) return umbriel_sample_incoming(uv);
     float coordinate = dot(uv, abs(umbriel_workspace_axis));
-    if (workspace_sign() < 0.0) coordinate = 1.0 - coordinate;
+    // The axis points toward the destination; reveal from that edge, moving
+    // opposite the axis like the native slide. Input already handles natural scroll.
+    if (workspace_sign() > 0.0) coordinate = 1.0 - coordinate;
     return mix(umbriel_sample(uv), umbriel_sample_incoming(uv), step(coordinate, p));
 }

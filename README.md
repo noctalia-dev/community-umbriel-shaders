@@ -564,6 +564,8 @@ Pointer Smear is [MIT licensed by SKAND9337](LICENSES/SKAND9337-MIT.txt).
 
 `animation/tv-glitch` is ported from Simon Schneegans’s [Burn-My-Windows](https://github.com/Schneegans/Burn-My-Windows) and is [GPL-3.0-or-later](LICENSES/BurnMyWindows-GPL-3.0-or-later.txt), like its source.
 
+Sandevistan is [MIT licensed by SKAND9337](LICENSES/SKAND9337-MIT.txt).
+
 The pre-existing `animation/example` shader is by Lemmy; its original contribution did not declare a license, and this contribution does not relicense it.
 
 [Oscilloscope](border/oscilloscope/) is by cows on Discord (GitHub: acous).

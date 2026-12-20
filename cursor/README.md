@@ -27,6 +27,7 @@
 | <img src="rainbow-tunnel-bare/preview.png" width="160" alt="rainbow-tunnel-bare preview"> | [rainbow-tunnel-bare](rainbow-tunnel-bare/) | The colourful pointer-centred tunnel without the surrounding ring. |
 | <img src="rainbow-tunnel/preview.png" width="160" alt="rainbow-tunnel preview"> | [rainbow-tunnel](rainbow-tunnel/) | A colourful tunnel centred on the pointer, with a surrounding ring. |
 | <img src="seeing-stars/preview.png" width="160" alt="seeing-stars preview"> | [seeing-stars](seeing-stars/) | Cartoon birds and tumbling stars circle the pointer. |
+| <img src="sandevistan/preview.png" width="160" alt="Sandevistan preview"> | [Sandevistan](sandevistan/) | Fast movement leaves frozen, colour-shifting copies of the pointer under a murky green filter. |
 | <img src="shockwave/preview.png" width="160" alt="shockwave preview"> | [shockwave](shockwave/) | A pulsing shockwave centred on the pointer. |
 | <img src="solar-system/preview.png" width="160" alt="solar-system preview"> | [solar-system](solar-system/) | Five planets, rings, and orbiting moons surround a small sun at the pointer. |
 | <img src="spotlight/preview.png" width="160" alt="spotlight preview"> | [spotlight](spotlight/) | A spotlight centred on the pointer shades the rest of the output. |

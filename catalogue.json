@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "97984c3e37e37bdf92011a177957bb32f751b53c"
+    "revision": "daab9a3d2a24fcc2267ded10b82c9b875e30ad26"
   },
   "feature_definitions": {
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
@@ -5928,6 +5928,59 @@
       }
     },
     {
+      "id": "cursor/crimson-thread",
+      "path": "cursor/crimson-thread",
+      "name": "Crimson Thread",
+      "description": "A thin red thread forms just behind the pointer, swells, then thins and fades within about half a second.",
+      "author": "SKAND9337",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/SKAND9337-MIT.txt",
+        "LICENSES/Noctalia-MIT.txt",
+        "cursor/crimson-thread/README.md"
+      ],
+      "tags": [
+        "minimal"
+      ],
+      "role": "effect",
+      "kind": "cursor",
+      "preset": "cursor.crimson-thread",
+      "uses": [
+        "effects.cursor"
+      ],
+      "dependencies": [],
+      "families": [],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "cursor-pointer-history"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/Noctalia-MIT.txt",
+        "LICENSES/SKAND9337-MIT.txt",
+        "cursor/crimson-thread/README.md",
+        "cursor/crimson-thread/effect.toml",
+        "cursor/crimson-thread/shader.glsl"
+      ],
+      "preview": {
+        "image": "cursor/crimson-thread/preview.png",
+        "animation": null
+      },
+      "readme": "cursor/crimson-thread/README.md",
+      "config_example": "cursor/crimson-thread/config.toml",
+      "activation": {
+        "include": [
+          "cursor/crimson-thread/effect.toml"
+        ],
+        "settings": {
+          "effects.cursor": "cursor.crimson-thread"
+        }
+      }
+    },
+    {
       "id": "cursor/cursor-ring",
       "path": "cursor/cursor-ring",
       "name": "Cursor Ring",
@@ -6577,6 +6630,57 @@
       }
     },
     {
+      "id": "cursor/pointer-smear",
+      "path": "cursor/pointer-smear",
+      "name": "Pointer Smear",
+      "description": "Camera-style motion blur made of fading pointer copies, drawn only during fast movement.",
+      "author": "SKAND9337",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/SKAND9337-MIT.txt",
+        "cursor/pointer-smear/README.md"
+      ],
+      "tags": [
+        "minimal"
+      ],
+      "role": "effect",
+      "kind": "cursor",
+      "preset": "cursor.pointer-smear",
+      "uses": [
+        "effects.cursor"
+      ],
+      "dependencies": [],
+      "families": [],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "cursor-pointer-history"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/SKAND9337-MIT.txt",
+        "cursor/pointer-smear/README.md",
+        "cursor/pointer-smear/effect.toml",
+        "cursor/pointer-smear/shader.glsl"
+      ],
+      "preview": {
+        "image": "cursor/pointer-smear/preview.png",
+        "animation": null
+      },
+      "readme": "cursor/pointer-smear/README.md",
+      "config_example": "cursor/pointer-smear/config.toml",
+      "activation": {
+        "include": [
+          "cursor/pointer-smear/effect.toml"
+        ],
+        "settings": {
+          "effects.cursor": "cursor.pointer-smear"
+        }
+      }
+    },
+    {
       "id": "cursor/pond-wake",
       "path": "cursor/pond-wake",
       "name": "Pond Wake",
@@ -6733,6 +6837,58 @@
         ],
         "settings": {
           "effects.cursor": "cursor.rainbow-tunnel-bare"
+        }
+      }
+    },
+    {
+      "id": "cursor/sandevistan",
+      "path": "cursor/sandevistan",
+      "name": "Sandevistan",
+      "description": "Fast movement leaves frozen, colour-shifting copies of the pointer under a murky green filter.",
+      "author": "SKAND9337",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/SKAND9337-MIT.txt",
+        "cursor/sandevistan/README.md"
+      ],
+      "tags": [
+        "colourful",
+        "retro"
+      ],
+      "role": "effect",
+      "kind": "cursor",
+      "preset": "cursor.sandevistan",
+      "uses": [
+        "effects.cursor"
+      ],
+      "dependencies": [],
+      "families": [],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "cursor-pointer-history"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/SKAND9337-MIT.txt",
+        "cursor/sandevistan/README.md",
+        "cursor/sandevistan/effect.toml",
+        "cursor/sandevistan/shader.glsl"
+      ],
+      "preview": {
+        "image": "cursor/sandevistan/preview.png",
+        "animation": null
+      },
+      "readme": "cursor/sandevistan/README.md",
+      "config_example": "cursor/sandevistan/config.toml",
+      "activation": {
+        "include": [
+          "cursor/sandevistan/effect.toml"
+        ],
+        "settings": {
+          "effects.cursor": "cursor.sandevistan"
         }
       }
     },
@@ -11421,6 +11577,10 @@
       "bytes": 1065,
       "sha256": "7edc1a7c9516614978b05f9c35379129996f2f92136f309defc6a863e70635e2"
     },
+    "LICENSES/SKAND9337-MIT.txt": {
+      "bytes": 1066,
+      "sha256": "1c5fbafce60878eac11947925237586c0b2bdd1c1e556d75c07b972ecff205e1"
+    },
     "LICENSES/Zero-MIT.txt": {
       "bytes": 1082,
       "sha256": "9f271b7d798df8d2161234fdb6ce8783527947a8d7a463acc2a02c9344febdc3"
@@ -13661,6 +13821,26 @@
       "bytes": 3859,
       "sha256": "e843f31ac60579ba5393160af09aa843be959ee17fe1b1c55cbde1836a567cd3"
     },
+    "cursor/crimson-thread/README.md": {
+      "bytes": 2277,
+      "sha256": "0b43884b1b359e2be3a51a39b75f31c7f87383e6e000b0a476499eb23f490929"
+    },
+    "cursor/crimson-thread/config.toml": {
+      "bytes": 185,
+      "sha256": "f48026eb70584c4d8ab2a44c09c50f8e42948b082cff0081319a1d8a7ef0d2ba"
+    },
+    "cursor/crimson-thread/effect.toml": {
+      "bytes": 92,
+      "sha256": "759071c29de66047128c1374864b2998c2698035757b8bd40fc51ce1d497bab9"
+    },
+    "cursor/crimson-thread/preview.png": {
+      "bytes": 9441,
+      "sha256": "14dda011e91504cf8bc90d0233c5e906583152f56eb9c02fb2e32ef4c7eacb30"
+    },
+    "cursor/crimson-thread/shader.glsl": {
+      "bytes": 6454,
+      "sha256": "627b89b3b36ea51c6bbb68870b520da1ade20f3727819c375802f08a446e2ff5"
+    },
     "cursor/cursor-ring/README.md": {
       "bytes": 4171,
       "sha256": "8d26206c2d1df1c8945efe27b8906e7a4d4f6072d51eb22a1dbc4b6d082bebe4"
@@ -13925,6 +14105,26 @@
       "bytes": 3104,
       "sha256": "1b3dbe2e436a3feedc5c629b43efb2336ae1fdc1ae23a6a0a49d31fdfdbef406"
     },
+    "cursor/pointer-smear/README.md": {
+      "bytes": 2460,
+      "sha256": "c491cef847db3d1661025966ae9e7ceb83851812495de013b571cbfd008600e9"
+    },
+    "cursor/pointer-smear/config.toml": {
+      "bytes": 183,
+      "sha256": "f7b7ac0ad1b58f6a5285e8b9f3bcee14860c9c185a73e44e7bd7937ac537fdad"
+    },
+    "cursor/pointer-smear/effect.toml": {
+      "bytes": 91,
+      "sha256": "409620fdb29991a9a96b68577eaddb26b4acbfb1a3867ec6aa790488a4c1e600"
+    },
+    "cursor/pointer-smear/preview.png": {
+      "bytes": 40172,
+      "sha256": "36927baf263eef1a1864ae111efad84668a4e136d5c0d29b4689d2ea46639a2b"
+    },
+    "cursor/pointer-smear/shader.glsl": {
+      "bytes": 6790,
+      "sha256": "289f870ae0bf6340cc9f029928a8cf26b5cf1710fa6a88edc0065ff206435a0a"
+    },
     "cursor/pond-wake/README.md": {
       "bytes": 3709,
       "sha256": "5746f054ea3a8930cb68147098dafd9eafb6b169350472d1d76a50e12199932e"
@@ -13984,6 +14184,26 @@
     "cursor/rainbow-tunnel/shader.glsl": {
       "bytes": 2053,
       "sha256": "aac3cd84f138589153b763b34ba503f9e75784c497a03dd9d7d2bdaefbc79a87"
+    },
+    "cursor/sandevistan/README.md": {
+      "bytes": 2793,
+      "sha256": "9784fa7ea0227149f95d463b75f169aa4e0a8919335f6e64e44826153cf8a0ca"
+    },
+    "cursor/sandevistan/config.toml": {
+      "bytes": 179,
+      "sha256": "08db64151472947d4fd1059746611dabe87e8b66c13521229bbe6ee9ebd1bc8a"
+    },
+    "cursor/sandevistan/effect.toml": {
+      "bytes": 89,
+      "sha256": "c3cd8ba2aaee03e4dcaf8015ff79b2841241c8863e346bf9487b7786a3e3bac1"
+    },
+    "cursor/sandevistan/preview.png": {
+      "bytes": 53736,
+      "sha256": "66ca93d73e85c1921bb47384dd9b3d8f1980321abfb595f68715d8e2c29007d9"
+    },
+    "cursor/sandevistan/shader.glsl": {
+      "bytes": 8178,
+      "sha256": "0b03ed90a9118347aca9337047ad5fa194835a02f84abc035648d9603d8adb2a"
     },
     "cursor/santa-cursor/README.md": {
       "bytes": 2368,

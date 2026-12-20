@@ -4,6 +4,7 @@
 
 | Preview | Effect | Description |
 | --- | --- | --- |
+| <img src="crimson-thread/preview.png" width="160" alt="Crimson Thread preview"> | [Crimson Thread](crimson-thread/) | A thin red thread that forms just behind the pointer, then thins and fades within about half a second. |
 | <img src="ink-drip/preview.png" width="160" alt="Ink Drip preview"> | [Ink Drip](ink-drip/) | A short wet-ink stroke with falling droplets, ragged splotches and tiny satellite spots. |
 | <img src="fractal-trail/preview.png" width="160" alt="Fractal Trail preview"> | [Fractal Trail](fractal-trail/) | Sharp, brightly coloured nested fractal contours in a short-lived cursor trail. |
 | <img src="kzzzt-trail/preview.png" width="160" alt="kzzzt Trail preview"> | [kzzzt Trail](kzzzt-trail/) | Short circuitry with angular branches, terminal pads and brief electric zap sparks. |

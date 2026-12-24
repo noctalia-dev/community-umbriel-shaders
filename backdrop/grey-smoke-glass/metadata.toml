@@ -1,0 +1,9 @@
+publish = true
+name = "Grey Smoke Glass"
+description = "Rolling grey smoke softens the scene and bends straight lines as it rises."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/grey-smoke-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["nature", "texture"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

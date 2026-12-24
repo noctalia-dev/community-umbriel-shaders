@@ -71,6 +71,9 @@ content and leaves the desktop session alone.
 # Render into this shader's preview.png; replace it only after success.
 python3 tools/render-preview.py cursor/starlight
 
+# Render both glass passes over a synthetic sunset behind a translucent window.
+python3 tools/render-preview.py backdrop/gentle-liquid-glass --size 800x500
+
 # Inspect a capture without replacing the published preview.
 python3 tools/render-preview.py border/flowering-vine -o /tmp/flowering-vine.png
 
@@ -81,8 +84,10 @@ python3 tools/render-preview.py animation/wet-paint --event windows_out --progre
 Use `--size 400x600` for portrait content, `--time 2` to change the settling delay,
 `--software` to request software rendering, or `--umbriel`/`--grim` to select
 executables. When an effect file defines multiple presets, pass `--preset NAME`.
-Keep `preview_client.py` beside the script; it supplies the sample content and
-virtual pointer. Run `python3 tools/render-preview.py --help` for all options.
+Keep `preview_client.py` and `preset_sources.py` beside the script. They supply
+the sample content, virtual pointer and ordered list of shader files. Backdrop
+previews require Umbriel with multipass support. The preview tool supplies no
+audio feed, so audio-reactive effects show their silent state. Run `python3 tools/render-preview.py --help` for all options.
 
 Animation captures use a 1600 ms linear timeline at progress 0.55 by default;
 `--duration-ms` and `--progress` change the capture without editing the preset.
@@ -107,6 +112,8 @@ The preview scripts and synthetic scene use the [Barrulus MIT license](../LICENS
 
 ```sh
 python3 tools/validate.py
+# Validate just the backdrop examples and their combined includes.
+python3 tools/validate.py --kind backdrop
 # Select a particular installed build:
 python3 tools/validate.py --umbriel /path/to/umbriel
 ```

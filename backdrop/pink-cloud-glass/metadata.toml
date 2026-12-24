@@ -1,0 +1,9 @@
+publish = true
+name = "Pink Cloud Glass"
+description = "Curling pink and violet clouds bend the background and soften it where they gather."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/pink-cloud-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["nature", "colourful"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

@@ -18,7 +18,9 @@ import tempfile
 import time
 import tomllib
 
-KINDS = ('animation', 'border', 'window', 'screen', 'cursor')
+from preset_sources import shader_paths
+
+KINDS = ('animation', 'backdrop', 'border', 'window', 'screen', 'cursor')
 EVENTS = ('windows_in', 'windows_out', 'windows_move', 'workspaces')
 
 
@@ -53,8 +55,8 @@ def preset_info(path, name):
     preset = presets[name]
     if preset.get('kind') not in KINDS:
         raise ValueError('Unsupported or missing preset kind')
-    shader = (definition.parent / preset['shader']).resolve(strict=True)
-    return definition, name, preset, shader
+    shaders = [(definition.parent / ref).resolve(strict=True) for ref in shader_paths(preset)]
+    return definition, name, preset, shaders
 
 
 def event_for(definition, requested):
@@ -95,7 +97,7 @@ enabled = false
 [effects]
 in_capture = true
 '''
-    if kind != 'animation':
+    if kind not in ('animation', 'backdrop'):
         text += f'{kind} = {json.dumps(name)}\n'
     text += '\n[animation]\nenabled = ' + ('true' if kind == 'animation' else 'false') + '\n'
     for candidate in EVENTS:
@@ -117,6 +119,21 @@ default_floating = true
 default_focused = true
 default_floating_size_px = {{ width = {width-2*margin}, height = {height-2*margin} }}
 default_position = {{ x = 0, y = 0, anchor = "center" }}
+'''
+    if kind == 'backdrop':
+        text += f'''backdrop_effect = {json.dumps(name)}
+blur_ignore_alpha = 0.01
+border_width = 1
+title_bar = "off"
+
+[[window_rule]]
+match.app_id = "^community[.]umbriel[.]background$"
+default_floating = true
+default_floating_size_px = {{ width = {width}, height = {height} }}
+default_position = {{ x = 0, y = 0, anchor = "top_left" }}
+border_width = 0
+corner_radius = 0
+title_bar = "off"
 '''
     return text
 
@@ -174,16 +191,20 @@ class Session:
         if not outputs:
             raise RuntimeError('Headless Umbriel has no output')
 
-    def start_client(self):
+    def start_client(self, scene='editor'):
+        background = scene == 'background'
+        app_id = 'community.umbriel.background' if background else 'community.umbriel.preview'
+        log_name = 'background' if background else 'client'
+        margin = 0 if background else 72
         self.client = self.spawn([sys.executable, str(Path(__file__).with_name('preview_client.py')),
                                   '--socket', str(self.root/'wayland-0'),
-                                  '--width', str(self.args.size[0]-72),
-                                  '--height', str(self.args.size[1]-72)], 'client', client=True)
+                                  '--scene', scene, '--width', str(self.args.size[0]-margin),
+                                  '--height', str(self.args.size[1]-margin)], log_name, client=True)
         self.wait_line('ready')
         deadline = time.monotonic()+10
         while True:
             windows = json.loads(self.command('windows', '--json').stdout)
-            window = next((w for w in windows if w['app_id'] == 'community.umbriel.preview'), None)
+            window = next((w for w in windows if w['app_id'] == app_id), None)
             if window:
                 return window
             if time.monotonic() > deadline:
@@ -263,7 +284,7 @@ class Session:
             log.close()
 
 
-def render(args, definition, name, preset, shader):
+def render(args, definition, name, preset, shaders):
     event = event_for(definition, args.event) if preset['kind'] == 'animation' else None
     config = config_text(definition, name, preset, *args.size, event, args.duration_ms)
     output = (args.output or definition.with_name('preview.png')).resolve()
@@ -277,7 +298,11 @@ def render(args, definition, name, preset, shader):
             frozen = False
             if event == 'windows_in':
                 frozen = session.command('clock-freeze', check=False).returncode == 0
-            session.start_client()
+            if preset['kind'] == 'backdrop':
+                session.start_client('background')
+                session.start_client('glass')
+            else:
+                session.start_client()
             session.move(args.size[0]*0.5, args.size[1]*0.5)
             if event:
                 if event != 'windows_in':
@@ -314,12 +339,14 @@ def render(args, definition, name, preset, shader):
             finally:
                 temporary.unlink(missing_ok=True)
             print(f'Rendered {name} ({preset["kind"]}) → {output}')
-            print(f'{session.command("--version").stdout.strip()}; shader SHA256 {hashlib.sha256(shader.read_bytes()).hexdigest()[:16]}')
+            print(session.command("--version").stdout.strip())
+            for shader in shaders:
+                print(f'{shader.name} SHA256 {hashlib.sha256(shader.read_bytes()).hexdigest()[:16]}')
             if event:
                 print(f'Event: {event}; linear {args.duration_ms} ms; progress {args.progress:g}; clock {"frozen" if frozen else "real time"}')
         except Exception:
             session.close()
-            for name in ('compositor', 'client'):
+            for name in ('compositor', 'background', 'client'):
                 log = root/f'{name}.log'
                 if log.exists():
                     print(f'\n{name} log (last 30 lines):\n'+ '\n'.join(log.read_text(errors='replace').splitlines()[-30:]), file=sys.stderr)
@@ -355,10 +382,10 @@ def main():
             parser.error(f'{option} is not installed or not on PATH')
         setattr(args, option, resolved)
     try:
-        definition, name, preset, shader = preset_info(args.effect, args.preset)
+        definition, name, preset, shaders = preset_info(args.effect, args.preset)
         if args.event and preset['kind'] != 'animation':
             parser.error('--event applies only to animation presets')
-        render(args, definition, name, preset, shader)
+        render(args, definition, name, preset, shaders)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
         print(f'Preview failed: {error}', file=sys.stderr)
         return 1

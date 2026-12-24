@@ -1,6 +1,6 @@
 ---
 name: umbriel-shaders
-description: Create, adapt, and review GLSL effects for Umbriel, including community shader presets, activation examples, and validation. Use for Umbriel animation, border, window, screen, and cursor shaders.
+description: Create, adapt, and review GLSL effects for Umbriel, including community shader presets, activation examples, and validation. Use for Umbriel animation, backdrop, border, window, screen, and cursor shaders.
 ---
 
 # Umbriel shader authoring
@@ -22,12 +22,12 @@ Choose the kind by where the effect must run. Infer it from the request when
 clear; clarify when the choice would change the result. Keep the work within
 the preset and its documentation unless broader changes were requested.
 
-This contract was checked against Umbriel revision `0bd1b3a5`. If targeting
+This contract was checked against Umbriel revision `0bd1b3a5`, with glass and multipass updates from `8bcb9198`. If targeting
 another version, check its documentation and implementation before using
 additional inputs or configuration keys. In an Umbriel source checkout, use:
 
 - `docs/user/effects.md` and `docs/user/animation.md` for the public contract.
-- `examples/effects/` for working presets of all five kinds.
+- `examples/effects/` for working presets.
 - `src/config/fields_effects.cpp` for accepted preset keys.
 - `umbrielfx/render/fx_renderer/effect_shader.c` for injected GLSL declarations.
 - `docs/design/effects.md` for feedback, composition, and rendering details.
@@ -41,12 +41,13 @@ version-dependent uncertainty instead of inventing an API.
 | Kind | Required entry point | Selection | Rendering behavior |
 | --- | --- | --- | --- |
 | `animation` | `vec4 animation(vec2 uv)` | `[animation.<event>] effect = "name"` | Processes the event's captured target on its existing timeline. |
+| `backdrop` | `vec4 backdrop(vec2 uv)` | `[[window_rule]] backdrop_effect = "name"` | Replaces blur beneath translucent client content. |
 | `border` | `vec4 border(vec2 uv)` | `[effects] border = "name"` | Focused, decorated, non-urgent, non-fullscreen window's border ring. |
 | `window` | `vec4 window(vec2 uv)` | `[effects] window = "name"` | Each window, including unfocused, undecorated, and fullscreen windows. |
 | `screen` | `vec4 screen(vec2 uv)` | `[effects] screen = "name"` | Whole output after scene effects, before the cursor effect and software cursor. |
 | `cursor` | `vec4 cursor(vec2 uv)` | `[effects] cursor = "name"` | Pixels around the pointer on its current output; never the cursor image itself. |
 
-Window rules can select `border_effect` and `window_effect`; an output table
+Window rules can select `backdrop_effect`, `border_effect` and `window_effect`. An output table
 can select `screen_effect`. These overrides accept `"off"`. Use `""` to clear
 a top-level selector. There is no per-window or per-output cursor override.
 
@@ -57,7 +58,7 @@ a `border` preset. Do not interchange them.
 ## Package a preset
 
 Use a top-level kind directory and a lowercase kebab-case effect directory:
-`<kind>/<name>/`. Include `shader.glsl`, `effect.toml`, a copyable `config.toml`,
+`<kind>/<name>/`. Include `shader.glsl` or the ordered GLSL pass files, `effect.toml`, a copyable `config.toml`,
 and a README with a preview, compatibility, tuning, cost, attribution, and
 license. Update the relevant category page when adding a preset.
 
@@ -122,13 +123,16 @@ Accepted preset keys:
 
 | Kind | Keys and defaults |
 | --- | --- |
-| All | Required `kind`; `shader` path (missing means inert); `palette = false`. |
+| All | Required `kind`, a `shader` path for single-pass presets, and optional `palette = false`. |
+| Window and backdrop | `passes` replaces `shader` with 1–8 ordered `{ shader = "file.glsl" }` tables. Same entry point and 256 KiB limit per file. |
+| Backdrop only | Optional `backdrop_input` table with integer `blur_radius` (0–16), `blur_passes` (1–5), `padding` (0–256) and boolean `include_title_bar`. |
+| Backdrop only | Optional `glass` table with integer `refraction` (−128 to 128), integer `bezel` (1–256), `dispersion`, `highlight`, `outline` (0–1) and `tint` (`#RRGGBB` or `#RRGGBBAA`). Declare `uniform vec4 umbriel_glass[3]` to read these values. |
 | Border only | `padding = 0` (integer, 0–1024 logical pixels); `speed = 1.0` (0–10); `animated = true`; `overlay = ""` (name of a window preset). |
 | Border light only | A `[effects.preset.<name>.light]` table enables light: `spread = 80` (integer, 1–256 logical pixels), `intensity = 1.0` (0–4), `threshold = 0.5` (0–1). |
 | Cursor only | `radius = 0` (integer, 0–4096 logical pixels). Positive values are the half-size of a square; zero covers the output. |
 
 Keys for another kind are unknown keys. There is no generic custom-uniform,
-texture-asset, multipass, or parameter table in this preset interface. Expose
+texture-asset, or parameter table in this preset interface. Expose
 shader-specific tuning as clearly named GLSL constants, with documented units
 and useful ranges. Do not invent TOML controls such as `strength`, or put
 `shader` directly under `[animation.<event>]`.
@@ -219,6 +223,16 @@ must reference a separately defined window preset and follows the border's
 focus gate and clock. Border light adds rendering cost and its brightness
 varies with output scale.
 
+**Backdrop and multipass:** Use [the glass presets](backdrop/) for examples.
+A backdrop has no global selector or pool. Use `window_rule.backdrop_effect` in
+metadata and supply a rule with an example app ID. Set `blur_ignore_alpha`
+below the translucent background alpha. The first backdrop pass sees the raw
+scene behind the client. Window passes run after client content. For both kinds,
+`umbriel_sample` reads the previous pass and `umbriel_sample_backdrop` reads
+the original input. `umbriel_sample_blurred` reads the shared native blur when
+enabled on a backdrop and otherwise falls back to the original input.
+Only the original and blurred samples support the backdrop's padded margin.
+
 **Window:** At rest, sampling reads the framebuffer after the window has
 drawn, including the backdrop visible through translucent content. Inside an
 enclosing animation, sampling reads that animation's capture instead. Avoid
@@ -292,7 +306,7 @@ offscreen preview format. No batch generation or personal-config changes are nee
    or feedback initialization and resize. Check cost at the intended sizes.
    A standalone compiler needs Umbriel's wrapper and cannot prove runtime
    sampling, composition, or appearance.
-5. For screenshots or recordings of window, screen, and cursor effects, use
+5. For screenshots or recordings of backdrop, window, screen, and cursor effects, use
    `[effects] in_capture = true` in the test configuration if needed. Its
    default is false for screencopy/image-copy. Border effects remain visible;
    export-dmabuf always sees the displayed frame. Do not diagnose a missing

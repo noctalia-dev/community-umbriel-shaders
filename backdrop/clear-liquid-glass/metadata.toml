@@ -1,0 +1,9 @@
+publish = true
+name = "Clear Liquid Glass"
+description = "A strong bevel folds the scenery inward, with moving bulges and a hint of colour separation."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/clear-liquid-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["water", "texture"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

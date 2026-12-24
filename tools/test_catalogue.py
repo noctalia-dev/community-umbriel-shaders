@@ -75,6 +75,8 @@ class TreeTests(unittest.TestCase):
                 for index, use in enumerate(uses or []):
                     config += (f'[{use}]\neffect = "{name}"\nenabled = true\n'
                                f'duration_ms = {600 + index * 100}\ncurve = "linear"\n')
+            elif kind == "backdrop":
+                config += f'[[window_rule]]\nmatch.app_id = "^foot$"\nbackdrop_effect = "{name}"\n'
             else:
                 config += f'[effects]\n{kind} = "{name}"\n'
             self.write(effect_id + "/config.toml", config)
@@ -90,6 +92,93 @@ class TreeTests(unittest.TestCase):
     def vine(self):
         self.effect("window/overlay", role="companion", recipe=False)
         self.effect("border/vine", dependencies=["window/overlay"], overlay="overlay")
+
+    def test_backdrop_installs_all_passes_without_assigning_an_app(self):
+        self.effect("backdrop/glass")
+        self.modify("backdrop/glass/effect.toml", 'shader = "shader.glsl"',
+                    'passes = [{shader = "shader.glsl"}, {shader = "lens.glsl"}]\n'
+                    '[effects.preset.glass.backdrop_input]\nblur_radius = 4\ninclude_title_bar = true')
+        self.write("backdrop/glass/lens.glsl", "vec4 backdrop(vec2 uv) { return umbriel_sample(uv); }")
+        registry = self.build()
+        record = registry["effects"][0]
+        self.assertEqual(record["uses"], ["window_rule.backdrop_effect"])
+        self.assertIsNone(record["activation"])
+        self.assertEqual(record["requirements"]["features"], ["preset-effects", "glass-backdrops", "multipass"])
+        for filename in ("effect.toml", "shader.glsl", "lens.glsl"):
+            self.assertIn("backdrop/glass/" + filename, record["install_files"])
+            self.assertIn("backdrop/glass/" + filename, registry["files"])
+        with self.assertRaisesRegex(c.CatalogueError, "manual configuration"):
+            c.activation_for(registry, {"window_rule.backdrop_effect": "backdrop/glass"})
+        with self.assertRaises(c.CatalogueError):
+            c.validate_setting("effects.backdrop", "glass")
+        self.modify("backdrop/glass/config.toml", 'backdrop_effect = "glass"', 'backdrop_effect = "wrong"')
+        with self.assertRaisesRegex(c.CatalogueError, "included preset"):
+            self.build()
+
+    def test_backdrop_input_limits_and_manual_example(self):
+        self.effect("backdrop/glass")
+        path = self.root / "backdrop/glass/effect.toml"
+        original = path.read_text()
+        for bad in ("blur_radius = 17", "blur_passes = 0", "padding = -1", "padding = 257",
+                    "include_title_bar = 1", "blur_radius = 1.5", "unknown = true"):
+            with self.subTest(bad=bad), self.assertRaises(c.CatalogueError):
+                path.write_text(original + "[effects.preset.glass.backdrop_input]\n" + bad)
+                self.build()
+        path.write_text(original)
+        self.modify("backdrop/glass/config.toml", "[[window_rule]]", '[effects]\nbackdrop = "glass"')
+        with self.assertRaises(c.CatalogueError):
+            self.build()
+
+    def test_configurable_glass_bounds_and_tint(self):
+        self.effect("backdrop/lens")
+        path = self.root / "backdrop/lens/effect.toml"
+        definition = path.read_text() + "[effects.preset.lens.glass]\n"
+        for tint in ("#aAc0F0", "#FFFFFF0F"):
+            path.write_text(definition + f'refraction = -128\nbezel = 256\ndispersion = 0.1\n'
+                            f'highlight = 1\noutline = 0.5\ntint = "{tint}"\n')
+            record = self.build()["effects"][0]
+            self.assertIn("liquid-glass", record["requirements"]["features"])
+        for bad in ("refraction = 129", "refraction = -129", "refraction = 1.5", "bezel = 0",
+                    "bezel = 257", "dispersion = nan", "highlight = -0.1", "outline = 1.1",
+                    "outline = true", 'tint = "ffaa00"', 'tint = "#fff"', 'tint = "#FF0088GG"',
+                    "tint = 123", "extra = true"):
+            with self.subTest(bad=bad), self.assertRaises(c.CatalogueError):
+                path.write_text(definition + bad)
+                self.build()
+
+    def test_glass_is_backdrop_only(self):
+        self.effect("window/lens")
+        self.modify("window/lens/effect.toml", 'shader = "shader.glsl"',
+                    'shader = "shader.glsl"\n[effects.preset.lens.glass]\nrefraction = 24')
+        with self.assertRaisesRegex(c.CatalogueError, "unknown fields"):
+            self.build()
+
+    def test_window_chain_validates_every_pass(self):
+        self.effect("window/double")
+        path = self.root / "window/double/effect.toml"
+        original = path.read_text()
+        item = '{shader = "shader.glsl"}'
+        for bad in ("[]", "[{}]", '["shader.glsl"]', '[{shader = "shader.glsl", extra = true}]',
+                    '[{shader = "../escape.glsl"}]', "[" + ", ".join([item]*9) + "]"):
+            with self.subTest(bad=bad), self.assertRaises(c.CatalogueError):
+                path.write_text(original.replace('shader = "shader.glsl"', 'passes = ' + bad))
+                self.build()
+        path.write_text(original + "passes = [" + item + "]")
+        with self.assertRaises(c.CatalogueError):
+            self.build()
+        path.write_text(original.replace('shader = "shader.glsl"', 'passes = [' + item + ', {shader = "end.glsl"}]'))
+        self.write("window/double/end.glsl", "vec4 backdrop(vec2 uv) { return vec4(1.0); }")
+        with self.assertRaisesRegex(c.CatalogueError, "missing window"):
+            self.build()
+        self.write("window/double/end.glsl", "vec4 window(vec2 uv) { return umbriel_sample(uv); }")
+        plan = c.activation_for(self.build(), {"effects.window": "window/double"})
+        self.assertIn("window/double/end.glsl", plan["files"])
+
+    def test_passes_only_apply_to_materials(self):
+        self.effect("cursor/glow")
+        self.modify("cursor/glow/effect.toml", 'shader = "shader.glsl"', 'passes = [{shader = "shader.glsl"}]')
+        with self.assertRaises(c.CatalogueError):
+            self.build()
 
     def test_unpublished_entries_and_their_files_are_excluded_by_default(self):
         self.effect("cursor/glow")
@@ -645,7 +734,11 @@ class RepositoryMetadataTests(unittest.TestCase):
                 self.assertTrue(effect["tags"])
                 self.assertTrue(effect["preview"]["image"])
                 self.assertTrue(effect["notice_files"])
-                if effect["uses"]:
+                if effect["kind"] == "backdrop":
+                    self.assertEqual(effect["uses"], ["window_rule.backdrop_effect"])
+                    self.assertTrue(effect["config_example"])
+                    self.assertIsNone(effect["activation"])
+                elif effect["uses"]:
                     self.assertIsNotNone(effect["activation"])
                 else:
                     self.assertEqual(effect["role"], "companion")

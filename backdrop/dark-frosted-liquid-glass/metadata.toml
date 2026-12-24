@@ -1,0 +1,9 @@
+publish = true
+name = "Dark Frosted Liquid Glass"
+description = "Smoked glass darkens the moving frost for extra contrast behind light text."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/dark-frosted-liquid-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["water", "texture"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

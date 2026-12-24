@@ -1,0 +1,9 @@
+publish = true
+name = "Speaker Ripple Glass"
+description = "Mirrored waves bend and colour the scene in response to the 64-band audio spectrum."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/speaker-ripple-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["audio-reactive", "colourful"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

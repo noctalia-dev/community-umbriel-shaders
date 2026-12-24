@@ -10,6 +10,7 @@ It connects only to an explicitly supplied private Wayland socket.
 import argparse
 import array
 import json
+import math
 import os
 from pathlib import Path
 import select
@@ -28,8 +29,44 @@ def string(value):
     return words(len(data)) + data + b'\0' * (-len(data) % 4)
 
 
+def backdrop_pixels(width, height, background):
+    """A sunset behind a translucent client with opaque controls. Premultiplied ARGB."""
+    pixels = array.array('I')
+    for y in range(height):
+        v = y / height
+        for x in range(width):
+            if background:
+                u = x / width
+                ridge = 0.53 + 0.09 * math.sin(u * 7) + 0.04 * math.sin(u * 19)
+                shore = 0.70 - 0.12 * math.cos(u * 6) + 0.04 * math.sin(u * 14)
+                sky = min(1, v * 1.8)
+                colour = (int(61 + 192*sky), int(50 + 98*sky), int(124 - 28*sky))
+                if ((x - width*.66)/height)**2 + (v - .37)**2 < .168**2:
+                    colour = (255, 232, 163)
+                if v > ridge:
+                    colour = (123, 64, 118)
+                if v > shore:
+                    colour = (56, 45, 97)
+                if v > .73:
+                    reflection = abs(u - .66 + .04 * math.sin(y*1.7)) < .09
+                    colour = (255, 163, 112) if reflection and y % 6 < 3 else (36, 93, 122)
+                if v > .83 + .13 * math.sin(4*u) + .022 * math.sin(23*u):
+                    colour = (24, 30, 62)
+                r, g, b = colour
+                pixels.append(0xff000000 | r << 16 | g << 8 | b)
+            elif y < 30:
+                dots = (0xffff877e, 0xffffd786, 0xff79dfbf)
+                dot = (x-9)//16
+                pixels.append(dots[dot] if 0 <= dot < 3 and (x-17-16*dot)**2 + (y-15)**2 <= 19
+                              else 0x99121424)
+            else:
+                pixels.append(0x18020306)
+    return pixels
+
+
 class Client:
-    def __init__(self, path, width, height):
+    def __init__(self, path, width, height, scene="editor"):
+        self.scene = scene
         self.socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.socket.connect(str(path))
         self.pending = b''
@@ -101,7 +138,8 @@ class Client:
         self.toplevel = self.new(self.toplevel_event)
         self.send(self.xdg_surface, 1, words(self.toplevel))
         self.send(self.toplevel, 2, string('Umbriel shader preview'))
-        self.send(self.toplevel, 3, string('community.umbriel.preview'))
+        app_id = 'community.umbriel.background' if self.scene == 'background' else 'community.umbriel.preview'
+        self.send(self.toplevel, 3, string(app_id))
         manager = self.bind('zwlr_virtual_pointer_manager_v1', 1)
         self.pointer = self.new()
         self.send(manager, 0, words(0, self.pointer))
@@ -135,21 +173,10 @@ class Client:
         width, height = self.width, self.height
         if not (0 < width <= 8192 and 0 < height <= 8192):
             raise RuntimeError('Unexpected preview window dimensions')
-        pixels = array.array('I')
-        # Original synthetic editor/document scene, with contrasting colours.
-        for y in range(height):
-            for x in range(width):
-                rgb = (25 + int(12*x/width), 31 + int(12*y/height), 44)
-                if y < 32:
-                    rgb = (47, 57, 78)
-                if width*.60 < x < width-20 and 52 < y < height-22:
-                    rgb = (212, 217, 226)
-                if 24 < x < width*.55 and 58 < y < height-24 and y % 20 < 3:
-                    if x < width*.20 + (y//20*43) % max(1, int(width*.32)):
-                        rgb = (136, 190, 174)
-                if width*.64 < x < width-36 and 72 < y < height-35 and y % 24 < 3:
-                    rgb = (71, 86, 117)
-                pixels.append(0xff000000 | rgb[0] << 16 | rgb[1] << 8 | rgb[2])
+        if self.scene == 'editor':
+            pixels = self.editor_pixels(width, height)
+        else:
+            pixels = backdrop_pixels(width, height, self.scene == 'background')
         fd = os.memfd_create('umbriel-preview', os.MFD_CLOEXEC)
         try:
             data = pixels.tobytes()
@@ -168,6 +195,25 @@ class Client:
             self.buffer_size = (width, height)
         finally:
             os.close(fd)
+
+    @staticmethod
+    def editor_pixels(width, height):
+        pixels = array.array('I')
+        # Original synthetic editor/document scene, with contrasting colours.
+        for y in range(height):
+            for x in range(width):
+                rgb = (25 + int(12*x/width), 31 + int(12*y/height), 44)
+                if y < 32:
+                    rgb = (47, 57, 78)
+                if width*.60 < x < width-20 and 52 < y < height-22:
+                    rgb = (212, 217, 226)
+                if 24 < x < width*.55 and 58 < y < height-24 and y % 20 < 3:
+                    if x < width*.20 + (y//20*43) % max(1, int(width*.32)):
+                        rgb = (136, 190, 174)
+                if width*.64 < x < width-36 and 72 < y < height-35 and y % 24 < 3:
+                    rgb = (71, 86, 117)
+                pixels.append(0xff000000 | rgb[0] << 16 | rgb[1] << 8 | rgb[2])
+        return pixels
 
     def move(self, x, y, width, height):
         self.send(self.pointer, 1, words(int(time.monotonic()*1000) & 0xffffffff, x, y, width, height))
@@ -220,9 +266,10 @@ def main():
     parser.add_argument('--socket', type=Path, required=True)
     parser.add_argument('--width', type=int, required=True)
     parser.add_argument('--height', type=int, required=True)
+    parser.add_argument('--scene', choices=('editor', 'background', 'glass'), default='editor')
     args = parser.parse_args()
     try:
-        Client(args.socket, args.width, args.height).run()
+        Client(args.socket, args.width, args.height, args.scene).run()
     except (OSError, RuntimeError, ValueError) as error:
         print(f'Preview client: {error}', file=sys.stderr)
         return 1

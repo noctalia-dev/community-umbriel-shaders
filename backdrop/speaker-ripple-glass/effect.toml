@@ -1,0 +1,12 @@
+[effects.preset."glass.speaker-ripple"]
+kind = "backdrop"
+passes = [
+  { shader = "01-speaker-field.glsl" },
+  { shader = "02-speaker-glass.glsl" },
+]
+
+[effects.preset."glass.speaker-ripple".backdrop_input]
+blur_radius = 4
+blur_passes = 3
+padding = 44
+include_title_bar = true

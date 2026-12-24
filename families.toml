@@ -189,3 +189,23 @@ tags = ["festival", "nature"]
 "effects.border" = "border/tinsel-gold"
 "effects.cursor" = "cursor/snowflake-trail"
 "effects.screen" = "screen/christmas-snow"
+
+[families.glass]
+publish = true
+name = "Glass"
+description = "Liquid lenses, frost, smoke, fire and ripples behind translucent windows. Choose one backdrop per window rule."
+members = [
+  "backdrop/gentle-liquid-glass",
+  "backdrop/clear-liquid-glass",
+  "backdrop/frosted-liquid-glass",
+  "backdrop/dark-frosted-liquid-glass",
+  "backdrop/pink-cloud-glass",
+  "backdrop/grey-smoke-glass",
+  "backdrop/rainbow-smoke-glass",
+  "backdrop/flame-tendril-glass",
+  "backdrop/rainfall-glass",
+  "backdrop/ripple-drops-glass",
+  "backdrop/rorschach-glass",
+  "backdrop/speaker-ripple-glass",
+]
+tags = ["texture", "water"]

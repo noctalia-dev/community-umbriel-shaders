@@ -6,6 +6,9 @@
     "revision": null
   },
   "feature_definitions": {
+    "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
+    "liquid-glass": "Configurable glass lens parameters exposed via umbriel_glass (Umbriel #1233).",
+    "multipass": "Ordered window or backdrop shader passes (Umbriel #1233).",
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
     "workspace-reveal-full-scene": "Full-scene workspace reveal: outgoing and incoming scene sampling, including umbriel_sample_incoming, with reveal mode. Older root-mask and scene-v1 interfaces are incompatible.",
     "cursor-pointer-history": "Cursor pointer history via umbriel_pointer_count and umbriel_pointer_path[64]."

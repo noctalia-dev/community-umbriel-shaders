@@ -1,0 +1,9 @@
+publish = true
+name = "Rainbow Smoke Glass"
+description = "Drifting clouds cycle through a spectrum of colours as their density changes."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/rainbow-smoke-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["colourful", "psychedelic"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

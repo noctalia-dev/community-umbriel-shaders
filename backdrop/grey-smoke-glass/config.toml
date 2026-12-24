@@ -1,0 +1,8 @@
+# Append the path to your existing include list. Change the app ID to match your app.
+[include]
+files = ["shaders/community/backdrop/grey-smoke-glass/effect.toml"]
+
+[[window_rule]]
+match.app_id = "^foot$"
+backdrop_effect = "glass.grey-smoke"
+blur_ignore_alpha = 0.01

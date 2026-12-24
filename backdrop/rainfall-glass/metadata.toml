@@ -1,0 +1,9 @@
+publish = true
+name = "Rainfall Glass"
+description = "Sliding droplets leave clear trails through cool condensation."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/rainfall-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["nature", "water"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

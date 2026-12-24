@@ -1,0 +1,12 @@
+[effects.preset."glass.grey-smoke"]
+kind = "backdrop"
+passes = [
+  { shader = "01-cloud-field.glsl" },
+  { shader = "02-glass-lens.glsl" },
+]
+
+[effects.preset."glass.grey-smoke".backdrop_input]
+blur_radius = 4
+blur_passes = 3
+padding = 60
+include_title_bar = true

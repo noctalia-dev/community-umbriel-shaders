@@ -1,0 +1,9 @@
+publish = true
+name = "Frosted Liquid Glass"
+description = "Soft focus spreads across the pane while the edges bend and the scenery drifts."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/frosted-liquid-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["water", "texture"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

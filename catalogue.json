@@ -3,9 +3,12 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "daab9a3d2a24fcc2267ded10b82c9b875e30ad26"
+    "revision": "3b373b2a04a1976ca434c41a808c27726f07e41b"
   },
   "feature_definitions": {
+    "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
+    "liquid-glass": "Configurable glass lens parameters exposed via umbriel_glass (Umbriel #1233).",
+    "multipass": "Ordered window or backdrop shader passes (Umbriel #1233).",
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
     "workspace-reveal-full-scene": "Full-scene workspace reveal: outgoing and incoming scene sampling, including umbriel_sample_incoming, with reveal mode. Older root-mask and scene-v1 interfaces are incompatible.",
     "cursor-pointer-history": "Cursor pointer history via umbriel_pointer_count and umbriel_pointer_path[64]."
@@ -3961,6 +3964,618 @@
           "animation.workspaces.style": "reveal"
         }
       }
+    },
+    {
+      "id": "backdrop/clear-liquid-glass",
+      "path": "backdrop/clear-liquid-glass",
+      "name": "Clear Liquid Glass",
+      "description": "A strong bevel folds the scenery inward, with moving bulges and a hint of colour separation.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/clear-liquid-glass/README.md"
+      ],
+      "tags": [
+        "water",
+        "texture"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.clear-liquid",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/clear-liquid-glass/01-blur-x.glsl",
+        "backdrop/clear-liquid-glass/02-lens.glsl",
+        "backdrop/clear-liquid-glass/README.md",
+        "backdrop/clear-liquid-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/clear-liquid-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/clear-liquid-glass/README.md",
+      "config_example": "backdrop/clear-liquid-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/dark-frosted-liquid-glass",
+      "path": "backdrop/dark-frosted-liquid-glass",
+      "name": "Dark Frosted Liquid Glass",
+      "description": "Smoked glass darkens the moving frost for extra contrast behind light text.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/dark-frosted-liquid-glass/README.md"
+      ],
+      "tags": [
+        "water",
+        "texture"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.dark-frosted-liquid",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/dark-frosted-liquid-glass/01-blur-x.glsl",
+        "backdrop/dark-frosted-liquid-glass/02-lens.glsl",
+        "backdrop/dark-frosted-liquid-glass/README.md",
+        "backdrop/dark-frosted-liquid-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/dark-frosted-liquid-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/dark-frosted-liquid-glass/README.md",
+      "config_example": "backdrop/dark-frosted-liquid-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/flame-tendril-glass",
+      "path": "backdrop/flame-tendril-glass",
+      "name": "Flame Tendril Glass",
+      "description": "Amber and red flames flicker along the bottom edge and refract the scene as they climb.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/flame-tendril-glass/README.md"
+      ],
+      "tags": [
+        "fire",
+        "glow"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.flame-tendril",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/flame-tendril-glass/01-tendril-field.glsl",
+        "backdrop/flame-tendril-glass/02-glass-lens.glsl",
+        "backdrop/flame-tendril-glass/README.md",
+        "backdrop/flame-tendril-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/flame-tendril-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/flame-tendril-glass/README.md",
+      "config_example": "backdrop/flame-tendril-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/frosted-liquid-glass",
+      "path": "backdrop/frosted-liquid-glass",
+      "name": "Frosted Liquid Glass",
+      "description": "Soft focus spreads across the pane while the edges bend and the scenery drifts.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/frosted-liquid-glass/README.md"
+      ],
+      "tags": [
+        "water",
+        "texture"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.frosted-liquid",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/frosted-liquid-glass/01-blur-x.glsl",
+        "backdrop/frosted-liquid-glass/02-lens.glsl",
+        "backdrop/frosted-liquid-glass/README.md",
+        "backdrop/frosted-liquid-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/frosted-liquid-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/frosted-liquid-glass/README.md",
+      "config_example": "backdrop/frosted-liquid-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/gentle-liquid-glass",
+      "path": "backdrop/gentle-liquid-glass",
+      "name": "Gentle Liquid Glass",
+      "description": "A shallow bevel and four slowly drifting bulges give the background a soft wobble.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/gentle-liquid-glass/README.md"
+      ],
+      "tags": [
+        "minimal",
+        "water"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.gentle-liquid",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/gentle-liquid-glass/01-blur-x.glsl",
+        "backdrop/gentle-liquid-glass/02-lens.glsl",
+        "backdrop/gentle-liquid-glass/README.md",
+        "backdrop/gentle-liquid-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/gentle-liquid-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/gentle-liquid-glass/README.md",
+      "config_example": "backdrop/gentle-liquid-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/grey-smoke-glass",
+      "path": "backdrop/grey-smoke-glass",
+      "name": "Grey Smoke Glass",
+      "description": "Rolling grey smoke softens the scene and bends straight lines as it rises.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/grey-smoke-glass/README.md"
+      ],
+      "tags": [
+        "nature",
+        "texture"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.grey-smoke",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/grey-smoke-glass/01-cloud-field.glsl",
+        "backdrop/grey-smoke-glass/02-glass-lens.glsl",
+        "backdrop/grey-smoke-glass/README.md",
+        "backdrop/grey-smoke-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/grey-smoke-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/grey-smoke-glass/README.md",
+      "config_example": "backdrop/grey-smoke-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/pink-cloud-glass",
+      "path": "backdrop/pink-cloud-glass",
+      "name": "Pink Cloud Glass",
+      "description": "Curling pink and violet clouds bend the background and soften it where they gather.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/pink-cloud-glass/README.md"
+      ],
+      "tags": [
+        "nature",
+        "colourful"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.pink-cloud",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/pink-cloud-glass/01-cloud-field.glsl",
+        "backdrop/pink-cloud-glass/02-glass-lens.glsl",
+        "backdrop/pink-cloud-glass/README.md",
+        "backdrop/pink-cloud-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/pink-cloud-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/pink-cloud-glass/README.md",
+      "config_example": "backdrop/pink-cloud-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/rainbow-smoke-glass",
+      "path": "backdrop/rainbow-smoke-glass",
+      "name": "Rainbow Smoke Glass",
+      "description": "Drifting clouds cycle through a spectrum of colours as their density changes.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rainbow-smoke-glass/README.md"
+      ],
+      "tags": [
+        "colourful",
+        "psychedelic"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.rainbow-smoke",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rainbow-smoke-glass/01-cloud-field.glsl",
+        "backdrop/rainbow-smoke-glass/02-glass-lens.glsl",
+        "backdrop/rainbow-smoke-glass/README.md",
+        "backdrop/rainbow-smoke-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/rainbow-smoke-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/rainbow-smoke-glass/README.md",
+      "config_example": "backdrop/rainbow-smoke-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/rainfall-glass",
+      "path": "backdrop/rainfall-glass",
+      "name": "Rainfall Glass",
+      "description": "Sliding droplets leave clear trails through cool condensation.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rainfall-glass/README.md"
+      ],
+      "tags": [
+        "nature",
+        "water"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.rainfall",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rainfall-glass/01-rain-field.glsl",
+        "backdrop/rainfall-glass/02-rain-glass.glsl",
+        "backdrop/rainfall-glass/README.md",
+        "backdrop/rainfall-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/rainfall-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/rainfall-glass/README.md",
+      "config_example": "backdrop/rainfall-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/ripple-drops-glass",
+      "path": "backdrop/ripple-drops-glass",
+      "name": "Ripple Drops Glass",
+      "description": "Seven overlapping ripple patterns bend the scene into broad rings with pale blue crests.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/ripple-drops-glass/README.md"
+      ],
+      "tags": [
+        "water",
+        "nature"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.ripple-drops",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/ripple-drops-glass/01-ripple-field.glsl",
+        "backdrop/ripple-drops-glass/02-ripple-glass.glsl",
+        "backdrop/ripple-drops-glass/README.md",
+        "backdrop/ripple-drops-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/ripple-drops-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/ripple-drops-glass/README.md",
+      "config_example": "backdrop/ripple-drops-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/rorschach-glass",
+      "path": "backdrop/rorschach-glass",
+      "name": "Rorschach Glass",
+      "description": "Mirrored pools of dark glass split and rejoin, bending the background along their rims.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rorschach-glass/README.md"
+      ],
+      "tags": [
+        "psychedelic",
+        "texture"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.rorschach",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/rorschach-glass/01-blot-field.glsl",
+        "backdrop/rorschach-glass/02-blot-glass.glsl",
+        "backdrop/rorschach-glass/README.md",
+        "backdrop/rorschach-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/rorschach-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/rorschach-glass/README.md",
+      "config_example": "backdrop/rorschach-glass/config.toml",
+      "activation": null
+    },
+    {
+      "id": "backdrop/speaker-ripple-glass",
+      "path": "backdrop/speaker-ripple-glass",
+      "name": "Speaker Ripple Glass",
+      "description": "Mirrored waves bend and colour the scene in response to the 64-band audio spectrum.",
+      "author": "Barrulus",
+      "license": "MIT",
+      "notice_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/speaker-ripple-glass/README.md"
+      ],
+      "tags": [
+        "audio-reactive",
+        "colourful"
+      ],
+      "role": "effect",
+      "kind": "backdrop",
+      "preset": "glass.speaker-ripple",
+      "uses": [
+        "window_rule.backdrop_effect"
+      ],
+      "dependencies": [],
+      "families": [
+        "glass"
+      ],
+      "requirements": {
+        "features": [
+          "preset-effects",
+          "glass-backdrops",
+          "multipass"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [
+        "1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"
+      ],
+      "install_files": [
+        "LICENSES/Barrulus-MIT.txt",
+        "backdrop/speaker-ripple-glass/01-speaker-field.glsl",
+        "backdrop/speaker-ripple-glass/02-speaker-glass.glsl",
+        "backdrop/speaker-ripple-glass/README.md",
+        "backdrop/speaker-ripple-glass/effect.toml"
+      ],
+      "preview": {
+        "image": "backdrop/speaker-ripple-glass/preview.png",
+        "animation": null
+      },
+      "readme": "backdrop/speaker-ripple-glass/README.md",
+      "config_example": "backdrop/speaker-ripple-glass/config.toml",
+      "activation": null
     },
     {
       "id": "border/accent-pulse",
@@ -11282,6 +11897,39 @@
       }
     },
     {
+      "id": "glass",
+      "name": "Glass",
+      "description": "Liquid lenses, frost, smoke, fire and ripples behind translucent windows. Choose one backdrop per window rule.",
+      "members": [
+        "backdrop/gentle-liquid-glass",
+        "backdrop/clear-liquid-glass",
+        "backdrop/frosted-liquid-glass",
+        "backdrop/dark-frosted-liquid-glass",
+        "backdrop/pink-cloud-glass",
+        "backdrop/grey-smoke-glass",
+        "backdrop/rainbow-smoke-glass",
+        "backdrop/flame-tendril-glass",
+        "backdrop/rainfall-glass",
+        "backdrop/ripple-drops-glass",
+        "backdrop/rorschach-glass",
+        "backdrop/speaker-ripple-glass"
+      ],
+      "tags": [
+        "texture",
+        "water"
+      ],
+      "authors": [
+        "Barrulus"
+      ],
+      "preview": {
+        "image": null,
+        "animation": null
+      },
+      "readme": null,
+      "config_example": null,
+      "activation": null
+    },
+    {
       "id": "kzzzt",
       "name": "kzzzt",
       "description": "Circuit traces and phosphor glitches across opening, closing, borders and windows, with a compact sparking circuit cursor trail.",
@@ -13044,6 +13692,294 @@
     "animation/workspace-wipe/shader.glsl": {
       "bytes": 794,
       "sha256": "5bc06d7bc4c9c320a25160384afbcf397351a5731b3b17f297492e8252752e46"
+    },
+    "backdrop/clear-liquid-glass/01-blur-x.glsl": {
+      "bytes": 563,
+      "sha256": "94367212730b62b046a893f8205a8a1dabeff19ab1de6889a28c9949002f1440"
+    },
+    "backdrop/clear-liquid-glass/02-lens.glsl": {
+      "bytes": 2859,
+      "sha256": "b058fd631178353ec4db175f74156de6953430f6bfa06980ddd89f70203c3456"
+    },
+    "backdrop/clear-liquid-glass/README.md": {
+      "bytes": 1314,
+      "sha256": "9edad849461ea2c0bd98c7d24048ab2e4665f77689ea774fdc3cf82556218f88"
+    },
+    "backdrop/clear-liquid-glass/config.toml": {
+      "bytes": 271,
+      "sha256": "e704b799b47a9e79498fc1f8c6033998c01307bab69305af81d89cacd90cdb1f"
+    },
+    "backdrop/clear-liquid-glass/effect.toml": {
+      "bytes": 256,
+      "sha256": "5ffd559648a7d64c14176656693ef839be46a6bcabfd60370d97aa88b3e857f6"
+    },
+    "backdrop/clear-liquid-glass/preview.png": {
+      "bytes": 60758,
+      "sha256": "a8c7d4b676382660572659fe8405a3b33cdb630c7e3fe64102ca1d352cca0309"
+    },
+    "backdrop/dark-frosted-liquid-glass/01-blur-x.glsl": {
+      "bytes": 558,
+      "sha256": "15eb4ca8aaec5d5c5e56419a04569d63d2010e188ce88b2904cee04729fb16ee"
+    },
+    "backdrop/dark-frosted-liquid-glass/02-lens.glsl": {
+      "bytes": 2861,
+      "sha256": "ca1c81b44c98056eea0a68ab83fed65f0802e637c6191b923ef23abc8c6c75a2"
+    },
+    "backdrop/dark-frosted-liquid-glass/README.md": {
+      "bytes": 1401,
+      "sha256": "85d8b6691554b8198e15a640038a1ffcf85b1b6cfb548e0715fbad170c37709e"
+    },
+    "backdrop/dark-frosted-liquid-glass/config.toml": {
+      "bytes": 285,
+      "sha256": "0462ef154723d3d70c905a6f1af19b1993348e76122d07f24f47f24f0e702388"
+    },
+    "backdrop/dark-frosted-liquid-glass/effect.toml": {
+      "bytes": 270,
+      "sha256": "c84f0f603320f4dab13946a87abaf8600273db3ef6e2da9fa6c67f4704ddbd48"
+    },
+    "backdrop/dark-frosted-liquid-glass/preview.png": {
+      "bytes": 75194,
+      "sha256": "730057cb2ae00f2f2aade1d6606648e0e78cecfa0cc1a26cedfa9e75e6b2d04a"
+    },
+    "backdrop/flame-tendril-glass/01-tendril-field.glsl": {
+      "bytes": 2260,
+      "sha256": "3443f370287c778a769689d360f19af4b1ebeeeffc3fff4f7b03b6a3c235bfa0"
+    },
+    "backdrop/flame-tendril-glass/02-glass-lens.glsl": {
+      "bytes": 3457,
+      "sha256": "d0d4bc6bec0b455696abc74c948e045f0516627c06fb29eb8ca6e539726cc25b"
+    },
+    "backdrop/flame-tendril-glass/README.md": {
+      "bytes": 1473,
+      "sha256": "284a02d191895736cfc5598e786c944150c86e9cbb1036905fada98da3ee42d4"
+    },
+    "backdrop/flame-tendril-glass/config.toml": {
+      "bytes": 273,
+      "sha256": "969ca0a3b17da68a989cdba97fd362f233a01606a453af8477f6554ae3fa2d60"
+    },
+    "backdrop/flame-tendril-glass/effect.toml": {
+      "bytes": 272,
+      "sha256": "640d3e0c3b7e0ca2417185a8afd0e1a08f4f1cf3668c5a528cecd79232c0fa44"
+    },
+    "backdrop/flame-tendril-glass/preview.png": {
+      "bytes": 93599,
+      "sha256": "d640156f73f2ff58356a0451be59e3821633c989f9c4e4e703af5b2b9954c132"
+    },
+    "backdrop/frosted-liquid-glass/01-blur-x.glsl": {
+      "bytes": 558,
+      "sha256": "15eb4ca8aaec5d5c5e56419a04569d63d2010e188ce88b2904cee04729fb16ee"
+    },
+    "backdrop/frosted-liquid-glass/02-lens.glsl": {
+      "bytes": 2860,
+      "sha256": "97773bd762e0b67c33a16e07adca60d8f56daf76ab279f893441613d3c9d1b4f"
+    },
+    "backdrop/frosted-liquid-glass/README.md": {
+      "bytes": 1390,
+      "sha256": "a3c23a918c290fe3c0e811cf04bf56a41a2b34944a6925946c4addc19ea848e6"
+    },
+    "backdrop/frosted-liquid-glass/config.toml": {
+      "bytes": 275,
+      "sha256": "a18e73d22dae9868d5eca7229e4f0321513b03de991c394af2e486f2e0bd9462"
+    },
+    "backdrop/frosted-liquid-glass/effect.toml": {
+      "bytes": 260,
+      "sha256": "1c50dd1ef16368e35b6764de1dc02188604c94bc76772fc6b4c3835cb31f304b"
+    },
+    "backdrop/frosted-liquid-glass/preview.png": {
+      "bytes": 89568,
+      "sha256": "49b1ed52c92bc93713559b4e8314054a571443ac0a5ffd74df40a9aeccdcb77c"
+    },
+    "backdrop/gentle-liquid-glass/01-blur-x.glsl": {
+      "bytes": 563,
+      "sha256": "94367212730b62b046a893f8205a8a1dabeff19ab1de6889a28c9949002f1440"
+    },
+    "backdrop/gentle-liquid-glass/02-lens.glsl": {
+      "bytes": 2858,
+      "sha256": "43434d20c0b85cc82a4660d147b901d375258500874651fc0bbb4b99b710bf7e"
+    },
+    "backdrop/gentle-liquid-glass/README.md": {
+      "bytes": 1308,
+      "sha256": "2943763053994a8bec5c3ec90b264ddeaedf5264bf5d3c349e3b1f888c2b34b0"
+    },
+    "backdrop/gentle-liquid-glass/config.toml": {
+      "bytes": 273,
+      "sha256": "0a47f13d1ad17d18f0b9e029a1483cbf4f6d23e3f4b6b66edb64240c99648f3d"
+    },
+    "backdrop/gentle-liquid-glass/effect.toml": {
+      "bytes": 258,
+      "sha256": "665c55dd007408f4e9ac5f9cc5ddc5a10161a85b4f8b94ba4d52fa087a42473b"
+    },
+    "backdrop/gentle-liquid-glass/preview.png": {
+      "bytes": 58765,
+      "sha256": "1808cd0c9f1e39f57fd2bdbfebbe995d76e377a1a16240bf2c1356ce9a8040a8"
+    },
+    "backdrop/grey-smoke-glass/01-cloud-field.glsl": {
+      "bytes": 1560,
+      "sha256": "c79711c9919e1f29f8841430ea58c85ed79a0b1e6e3282f0f3d91c6d5618e5ee"
+    },
+    "backdrop/grey-smoke-glass/02-glass-lens.glsl": {
+      "bytes": 3958,
+      "sha256": "967b0711566428f8a5247e5ac4e08f002ad4ad73648170ffb1eb5af9e2d24546"
+    },
+    "backdrop/grey-smoke-glass/README.md": {
+      "bytes": 1337,
+      "sha256": "59ddc88e62166daf5321a89dd8081c5396e0cb4190f381eccd819aa46bd09c8d"
+    },
+    "backdrop/grey-smoke-glass/config.toml": {
+      "bytes": 267,
+      "sha256": "e127fd4688efb5aedd1a77c6dbfa44c7d3051251cf998da9463f6f9d129b0f16"
+    },
+    "backdrop/grey-smoke-glass/effect.toml": {
+      "bytes": 264,
+      "sha256": "676bf86f83f4b75711fe454707966c7971e246acd427a7e612e154f0458356e5"
+    },
+    "backdrop/grey-smoke-glass/preview.png": {
+      "bytes": 159110,
+      "sha256": "8840885b952737cba2e2a78da436ad7d4dff5c7e4737df9fe5c71b258fa8096d"
+    },
+    "backdrop/pink-cloud-glass/01-cloud-field.glsl": {
+      "bytes": 2040,
+      "sha256": "352410c143a3fee343253bc8492869902f45c0d78590890d105e420211f22d9c"
+    },
+    "backdrop/pink-cloud-glass/02-glass-lens.glsl": {
+      "bytes": 4003,
+      "sha256": "75fdca804463dabc82c43b8074873cd03eb8f024c8c1410b4ba22b4c9bc1f108"
+    },
+    "backdrop/pink-cloud-glass/README.md": {
+      "bytes": 1336,
+      "sha256": "712cd6561b7a3c0c62b31e638bcf2efb52955ed288da1160f76fb64fb1e74625"
+    },
+    "backdrop/pink-cloud-glass/config.toml": {
+      "bytes": 267,
+      "sha256": "8be811116b26be9685ba2033127ae30d35a357cbb9d83ec4d005bd2dd33d1f87"
+    },
+    "backdrop/pink-cloud-glass/effect.toml": {
+      "bytes": 264,
+      "sha256": "4e74b7592948fe8a7c2ee0583990eb1967d4a120f9bb83a6e9d6f42fced63d00"
+    },
+    "backdrop/pink-cloud-glass/preview.png": {
+      "bytes": 264237,
+      "sha256": "fec2b93e9cb7bd8783a26c0d2977a3ba34c2979c6a30a182acfaff5a63c1204f"
+    },
+    "backdrop/rainbow-smoke-glass/01-cloud-field.glsl": {
+      "bytes": 1593,
+      "sha256": "e3208d5fbab17584b2af4b76014f4db75c18bbd62eb926b320467c374aa6e4c3"
+    },
+    "backdrop/rainbow-smoke-glass/02-glass-lens.glsl": {
+      "bytes": 4188,
+      "sha256": "7692147d27edb8018165e09312b1a06d1c251ae434c75f78a265e037a7ba9446"
+    },
+    "backdrop/rainbow-smoke-glass/README.md": {
+      "bytes": 1341,
+      "sha256": "b9e181bbeebd85c00e47238f775b4c061cbc92fdb8a9ada671b071644c2e1d89"
+    },
+    "backdrop/rainbow-smoke-glass/config.toml": {
+      "bytes": 273,
+      "sha256": "3e5ebf62ac7a483f4ef2675488ec7e8fedfe159d312dd6c4f55dd3b1d85b85e5"
+    },
+    "backdrop/rainbow-smoke-glass/effect.toml": {
+      "bytes": 270,
+      "sha256": "b76b37dc38d69fd3b149c93c9fb939413b3b352b16bcdaa31b8396db258ac693"
+    },
+    "backdrop/rainbow-smoke-glass/preview.png": {
+      "bytes": 214046,
+      "sha256": "7214a8589a7b21a19ac85503f1239d8fb690af95dbbd7200928841a15bdebb72"
+    },
+    "backdrop/rainfall-glass/01-rain-field.glsl": {
+      "bytes": 4013,
+      "sha256": "465f014c447fc4605b475b9f86b6cc0465461af567c6f7a76f997a1dd59b0ad8"
+    },
+    "backdrop/rainfall-glass/02-rain-glass.glsl": {
+      "bytes": 2150,
+      "sha256": "ac06b5af291608e9c58d2571d832ad656d2b3bcca0d026eb553eeb172330099a"
+    },
+    "backdrop/rainfall-glass/README.md": {
+      "bytes": 1364,
+      "sha256": "ecf927086c60ca32c049acd3862e2ec5e3f3e7b7857e3eb9aa4ec52d334572ec"
+    },
+    "backdrop/rainfall-glass/config.toml": {
+      "bytes": 263,
+      "sha256": "36e50c68a8200cfa8afa6f5a61592d034c3518b068546b2013fdcbee176e8b69"
+    },
+    "backdrop/rainfall-glass/effect.toml": {
+      "bytes": 259,
+      "sha256": "325ab5adb2aeb0f2d9b45657fe676f9f1ccf2794705145b46d0384d1bceb43ac"
+    },
+    "backdrop/rainfall-glass/preview.png": {
+      "bytes": 138754,
+      "sha256": "1b49b4d2cee6aeff3d54b590b0a1d3b2eb853902d5db4f9c71fc61002c7fb14f"
+    },
+    "backdrop/ripple-drops-glass/01-ripple-field.glsl": {
+      "bytes": 2232,
+      "sha256": "e88015c8dbc4af700d7232c2dabe3d9cad024d5b914f11a147e726022b457e89"
+    },
+    "backdrop/ripple-drops-glass/02-ripple-glass.glsl": {
+      "bytes": 1571,
+      "sha256": "e024918fe67c21477620afd4b336d15938897f302c8ec6b6c479f4cccbdec05f"
+    },
+    "backdrop/ripple-drops-glass/README.md": {
+      "bytes": 1423,
+      "sha256": "5bb7baaf1571cb64ed0d8f3c0e23f3f5563a6bf486c736f82cf7ad0b0a2232dd"
+    },
+    "backdrop/ripple-drops-glass/config.toml": {
+      "bytes": 271,
+      "sha256": "35c55318631f46cd40a0cb8b60e397c38a111382f7e341d1eeaf0c5abcd481d4"
+    },
+    "backdrop/ripple-drops-glass/effect.toml": {
+      "bytes": 271,
+      "sha256": "2027e0995c19ff63d2a0cff44ef57cfaa6aa7754222208a96d8884eea78db201"
+    },
+    "backdrop/ripple-drops-glass/preview.png": {
+      "bytes": 274933,
+      "sha256": "3ad36924a6e332c17bcfe6e0650210b4cb44da4a4abeccb4137b7cb4874815cf"
+    },
+    "backdrop/rorschach-glass/01-blot-field.glsl": {
+      "bytes": 1838,
+      "sha256": "fdd673cf414cf3a763fd4293cab66863d95d8d9a5197bb12077f7246541792ff"
+    },
+    "backdrop/rorschach-glass/02-blot-glass.glsl": {
+      "bytes": 2363,
+      "sha256": "00c83e3aadb30ea04352392b4a3b8951e6d570c8beb97edc20d37905be67ea4f"
+    },
+    "backdrop/rorschach-glass/README.md": {
+      "bytes": 1394,
+      "sha256": "4789edbbcce9550ec64aaac5f794c33f4fb09517457462f987b142e4beace94c"
+    },
+    "backdrop/rorschach-glass/config.toml": {
+      "bytes": 265,
+      "sha256": "ff545e3d9965b205a3308426b6bb1d5050d7bb32213053fe9c08725d42969894"
+    },
+    "backdrop/rorschach-glass/effect.toml": {
+      "bytes": 261,
+      "sha256": "94528fa46110ae5a8c07ab4a93ea04853ff552b8db5773a1b13d3ac3f2a0a0bd"
+    },
+    "backdrop/rorschach-glass/preview.png": {
+      "bytes": 90881,
+      "sha256": "0974e80166a82c5d8e0dad0bbd8daa48ea2de29ca8519a842bc63031489e1fd0"
+    },
+    "backdrop/speaker-ripple-glass/01-speaker-field.glsl": {
+      "bytes": 2876,
+      "sha256": "b354e0bb3569598270e0a05589a3d012d5ad16c822bb536fb40c35426a4c6b96"
+    },
+    "backdrop/speaker-ripple-glass/02-speaker-glass.glsl": {
+      "bytes": 2218,
+      "sha256": "ceb62b58f5e63482d27736843d2b260a134309fef8307a12cfed6899560b8324"
+    },
+    "backdrop/speaker-ripple-glass/README.md": {
+      "bytes": 1685,
+      "sha256": "5ab7c9c9554097d555941657b34543810729201da4a32c29f433bd21bfd9f587"
+    },
+    "backdrop/speaker-ripple-glass/config.toml": {
+      "bytes": 275,
+      "sha256": "41da20e1fbbb600ef5bb10b3421a0e5f9dc4395114c1ba2fa945a1c92e122bb7"
+    },
+    "backdrop/speaker-ripple-glass/effect.toml": {
+      "bytes": 277,
+      "sha256": "42d47a580deb3891171d8c92dba270711588863c36638ca49ed12f2d0eb628c1"
+    },
+    "backdrop/speaker-ripple-glass/preview.png": {
+      "bytes": 263656,
+      "sha256": "8da7941bd3a726ccca06ddf1a2806e7793c27a813e5086c63a35c7f913ef9a50"
     },
     "border/accent-pulse/README.md": {
       "bytes": 6952,

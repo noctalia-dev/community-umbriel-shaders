@@ -1,0 +1,9 @@
+publish = true
+name = "Gentle Liquid Glass"
+description = "A shallow bevel and four slowly drifting bulges give the background a soft wobble."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/gentle-liquid-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["minimal", "water"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

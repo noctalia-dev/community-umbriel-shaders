@@ -20,22 +20,28 @@ import sys
 import tempfile
 import tomllib
 
+from preset_sources import shader_paths
+
 
 REPOSITORY = "https://github.com/noctalia-dev/community-umbriel-shaders"
-KINDS = {"animation", "border", "window", "screen", "cursor"}
+KINDS = {"animation", "backdrop", "border", "window", "screen", "cursor"}
 EVENTS = {
     "windows_in", "windows_out", "windows_move", "workspaces", "overview",
     "scratchpad", "border", "dim_unfocused", "layers",
 }
 USES = {f"animation.{event}" for event in EVENTS} | {
-    f"effects.{kind}" for kind in KINDS - {"animation"}
+    f"effects.{kind}" for kind in KINDS - {"animation", "backdrop"}
 }
 TAGS = {
     "minimal", "glow", "geometric", "horror", "blood", "nature", "water", "fire",
     "glitch", "retro", "psychedelic", "colourful", "audio-reactive", "space",
     "playful", "fantasy", "texture", "circuit", "festival", "particles", "romantic", "example",
 }
+BACKDROP_USE = "window_rule.backdrop_effect"
 FEATURES = {
+    "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
+    "liquid-glass": "Configurable glass lens parameters exposed via umbriel_glass (Umbriel #1233).",
+    "multipass": "Ordered window or backdrop shader passes (Umbriel #1233).",
     "preset-effects": "Umbriel named effect presets and selectors; the original preset API was introduced at 512e2fb3.",
     "workspace-reveal-full-scene": "Full-scene workspace reveal: outgoing and incoming scene sampling, including umbriel_sample_incoming, with reveal mode. Older root-mask and scene-v1 interfaces are incompatible.",
     "cursor-pointer-history": "Cursor pointer history via umbriel_pointer_count and umbriel_pointer_path[64].",
@@ -360,6 +366,10 @@ class Generator:
         kind = effect_id.split("/")[0]
         require(preset.get("kind") == kind, f"{path}: kind must match directory")
         fields = {"kind", "shader", "palette"}
+        if kind in ("window", "backdrop"):
+            fields.add("passes")
+        if kind == "backdrop":
+            fields |= {"backdrop_input", "glass"}
         if kind == "border":
             fields |= {"padding", "speed", "animated", "overlay", "light"}
         if kind == "cursor":
@@ -380,19 +390,33 @@ class Generator:
                     number(light[field], *bounds, path + ": light." + field, integer=field == "spread")
         if "overlay" in preset:
             require(isinstance(preset["overlay"], str), f"{path}: overlay must be a string")
-        shader = runtime_path(effect_id, preset.get("shader"))
-        require(shader.startswith(effect_id + "/") and shader.endswith(".glsl"),
-                f"{path}: shader must belong to its effect directory")
-        raw = self.source.read(shader)
+        if "backdrop_input" in preset:
+            inputs = preset["backdrop_input"]
+            bounds = {"blur_radius": (0, 16), "blur_passes": (1, 5), "padding": (0, 256)}
+            allow_keys(inputs, {*bounds, "include_title_bar"}, path + ": backdrop_input")
+            for field, limits in bounds.items():
+                if field in inputs:
+                    number(inputs[field], *limits, path + ": backdrop_input." + field, integer=True)
+            require(type(inputs.get("include_title_bar", False)) is bool,
+                    f"{path}: include_title_bar must be boolean")
+        if "glass" in preset:
+            glass = preset["glass"]
+            bounds = {"refraction": (-128, 128), "bezel": (1, 256),
+                      "dispersion": (0, 1), "highlight": (0, 1), "outline": (0, 1)}
+            allow_keys(glass, {*bounds, "tint"}, path + ": glass")
+            for field, limits in bounds.items():
+                if field in glass:
+                    number(glass[field], *limits, path + ": glass." + field,
+                           integer=field in {"refraction", "bezel"})
+            if "tint" in glass:
+                tint = string(glass["tint"], path + ": glass.tint")
+                require(re.fullmatch(r"#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?", tint),
+                        f"{path}: glass.tint must be #RRGGBB or #RRGGBBAA")
         try:
-            code = raw.decode("utf-8")
-        except UnicodeError as error:
-            raise CatalogueError(f"{shader}: expected UTF-8") from error
-        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S)
-        require(bool(re.search(r"\bvec4\s+" + kind + r"\s*\(\s*vec2\s+\w+\s*\)", code)),
-                f"{shader}: missing {kind}(vec2) entry point")
-        require(not re.search(r"^\s*#\s*(version|include)\b|\bvoid\s+main\s*\(", code, re.M),
-                f"{shader}: wrapper-owned version/main or shader include is forbidden")
+            refs = shader_paths(preset)
+        except ValueError as error:
+            raise CatalogueError(f"{path}: {error}") from error
+        shaders = [self.read_shader(effect_id, kind, ref) for ref in refs]
         includes = data.get("include", {})
         allow_keys(includes, {"files"}, path + ": include")
         dependencies = []
@@ -401,7 +425,24 @@ class Generator:
             require(target.endswith("/effect.toml"), f"{path}: includes must reference effect.toml")
             dependencies.append(target.removesuffix("/effect.toml"))
         self.definitions[effect_id] = preset
-        return name, shader, sorted(set(dependencies))
+        return name, shaders, sorted(set(dependencies))
+
+    def read_shader(self, effect_id, kind, ref):
+        shader = runtime_path(effect_id, ref)
+        require(shader.startswith(effect_id + "/") and shader.endswith(".glsl"),
+                f"{effect_id}: shader must belong to its effect directory")
+        raw = self.source.read(shader)
+        try:
+            code = raw.decode("utf-8")
+        except UnicodeError as error:
+            raise CatalogueError(f"{shader}: expected UTF-8") from error
+        require("\0" not in code, f"{shader}: embedded NUL")
+        code = re.sub(r"/\*.*?\*/|//[^\n]*", "", code, flags=re.S)
+        require(bool(re.search(r"\bvec4\s+" + kind + r"\s*\(\s*vec2\s+\w+\s*\)", code)),
+                f"{shader}: missing {kind}(vec2) entry point")
+        require(not re.search(r"^\s*#\s*(version|include)\b|\bvoid\s+main\s*\(", code, re.M),
+                f"{shader}: wrapper-owned version/main or shader include is forbidden")
+        return shader
 
     def read_effect(self, metadata_path):
         relative = metadata_path if self.metadata_root == "." else metadata_path[len(self.metadata_root) + 1:]
@@ -423,28 +464,35 @@ class Generator:
         require(set(tags) <= TAGS, f"{metadata_path}: unreviewed tags {sorted(set(tags) - TAGS)}")
         role = meta.get("role", "effect")
         require(role in ("effect", "companion"), f"{metadata_path}: invalid role")
-        default_uses = [] if role == "companion" or kind == "animation" else ["effects." + kind]
+        use = BACKDROP_USE if kind == "backdrop" else "effects." + kind
+        default_uses = [] if role == "companion" or kind == "animation" else [use]
         uses = strings(meta.get("uses", default_uses), metadata_path + ": uses", nonempty=role == "effect")
-        allowed_uses = {u for u in USES if u.startswith("animation.")} if kind == "animation" else {"effects." + kind}
+        allowed_uses = {u for u in USES if u.startswith("animation.")} if kind == "animation" else {use}
         require(set(uses) <= allowed_uses, f"{metadata_path}: uses do not match kind")
         requirements = meta.get("requirements", {})
         allow_keys(requirements, {"features"}, metadata_path + ": requirements")
-        features = strings(requirements.get("features", []), metadata_path + ": features")
-        require(set(features) <= FEATURES.keys(), f"{metadata_path}: feature labels need a reviewed definition")
+        features = set(strings(requirements.get("features", []), metadata_path + ": features"))
+        require(features <= FEATURES.keys(), f"{metadata_path}: feature labels need a reviewed definition")
         required = table(meta.get("required_settings", {}), metadata_path + ": required_settings")
         for key, value in required.items():
             validate_setting(key, value)
             require(not key.startswith("effects.") and not key.endswith(".effect"),
                     f"{metadata_path}: required_settings cannot select another effect")
         tested = strings(meta.get("tested_on", []), metadata_path + ": tested_on")
-        name, shader, dependencies = self.read_preset(effect_id)
+        name, shaders, dependencies = self.read_preset(effect_id)
+        if "passes" in self.definitions[effect_id]:
+            features.add("multipass")
+        if "backdrop_input" in self.definitions[effect_id]:
+            features.add("glass-backdrops")
+        if "glass" in self.definitions[effect_id]:
+            features.add("liquid-glass")
         record = {"id": effect_id, "path": effect_id,
                   **{key: meta[key] for key in ("name", "description", "author", "license")},
                   "notice_files": notices, "tags": tags, "role": role, "kind": kind, "preset": name,
                   "uses": uses, "dependencies": dependencies, "families": [],
-                  "requirements": {"features": ["preset-effects"] + sorted(set(features) - {"preset-effects"})},
+                  "requirements": {"features": ["preset-effects"] + sorted(features - {"preset-effects"})},
                   "required_settings": dict(sorted(required.items())), "tested_on": tested,
-                  "install_files": sorted(set(notices + [effect_id + "/effect.toml", shader])),
+                  "install_files": sorted(set(notices + [effect_id + "/effect.toml", *shaders])),
                   **self.presentation(effect_id), "activation": None}
         for path in record["install_files"]:
             self.file(path)
@@ -454,7 +502,10 @@ class Generator:
         if path is None:
             return None
         data = self.source.toml(path)
-        allow_keys(data, {"include", "effects", "animation"}, path)
+        # Rule targets belong to the user. Validate the example but never emit
+        # an app assignment or a fictitious global selector in a recipe.
+        backdrop = self.effects[members[0]]["kind"] == "backdrop"
+        allow_keys(data, {"include", "window_rule"} if backdrop else {"include", "effects", "animation"}, path)
         include = data.get("include", {})
         allow_keys(include, {"files"}, path + ": include")
         included = []
@@ -465,6 +516,18 @@ class Generator:
             included.append(ref.removesuffix("/effect.toml"))
         available = closure(self.effects, included)
         require(set(included) <= set(closure(self.effects, members)), f"{path}: unrelated preset includes")
+        if backdrop:
+            rules = data.get("window_rule")
+            require(isinstance(rules, list) and len(rules) == 1, f"{path}: expected one window rule")
+            rule = rules[0]
+            allow_keys(rule, {"match", "backdrop_effect", "blur_ignore_alpha"}, path + ": window_rule")
+            allow_keys(rule.get("match"), {"app_id"}, path + ": match")
+            string(rule["match"].get("app_id"), path + ": match.app_id")
+            if "blur_ignore_alpha" in rule:
+                number(rule["blur_ignore_alpha"], 0, 1, path + ": blur_ignore_alpha")
+            require(members[0] in available and rule.get("backdrop_effect") == self.effects[members[0]]["preset"],
+                    f"{path}: backdrop rule must select the included preset")
+            return None
         settings = {}
         manual = []
 

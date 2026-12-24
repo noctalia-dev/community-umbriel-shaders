@@ -7,6 +7,7 @@ This collection includes Shubh Swastik by Zero (`zero_likes_nothing`), community
 | Kind | What it affects |
 | --- | --- |
 | [Animation](animation/) | Window lifecycle and movement; workspace, overview, scratchpad, focus and layer transitions |
+| [Backdrop](backdrop/) | Glass, frost and moving patterns behind translucent windows |
 | [Border](border/) | The focused window’s decoration, with optional inner overlays and light |
 | [Window](window/) | Window content, including companion border overlays |
 | [Screen](screen/) | A whole output |
@@ -58,6 +59,10 @@ blood-red sparks and fluttering bats.
 
 ## Compatibility
 
+The twelve [Glass backdrops](backdrop/#choose-a-pane) need the glass and
+multipass APIs in Umbriel main from [`8bcb9198`](https://github.com/noctalia-dev/umbriel/commit/8bcb9198460d33d676959b17755a4c0356aa8db7).
+Use a translucent app and [select a backdrop in a window rule](backdrop/#try-one).
+
 [**Speaker Ripple**](window/speaker-ripple/) adds an audio visualiser inside
 the window: pressure rings kick inward and recoil with the spectrum, with
 individual frequency bands bending different sections. It uses the same
@@ -81,7 +86,7 @@ does not compile GLSL. Each shader's README records its costs and limitations.
 
 ### Download individual effects
 
-Choose an effect from the category pages and download its **`effect.toml` and `shader.glsl`**. On GitHub, open each file and use **Download raw file** to save its contents. Keep the linked license notice with your downloaded files.
+Choose an effect from the category pages and download its **`effect.toml` and every GLSL file it names**. Single-pass effects usually use `shader.glsl`. Glass presets use two numbered files. On GitHub, open each file and use **Download raw file** to save its contents. Keep the linked license notice with your downloaded files.
 
 For example, download [Glow’s preset](cursor/glow/effect.toml) and [shader](cursor/glow/shader.glsl) into:
 
@@ -109,7 +114,7 @@ The border preset includes its companion automatically. You do not need to selec
 
 ### Enable your chosen effect
 
-Each effect directory contains `shader.glsl`, `effect.toml` (the preset definition), `config.toml` (a copyable activation example), and a README. **Include `effect.toml`, then select its preset name.** For example, merge this into `~/.config/umbriel/config.toml`:
+Each effect directory contains one or more GLSL files, `effect.toml` (the preset definition), `config.toml` (a copyable activation example), and a README. **Include `effect.toml`, then select its preset name.** For example, merge this into `~/.config/umbriel/config.toml`:
 
 ```toml
 [include]
@@ -123,7 +128,7 @@ cursor = "glow"
 
 If those tables already exist, append the include paths to `files` and add the selectors inside the existing `[effects]` table. Do not paste duplicate TOML tables. `config.toml` files are examples to merge, not files to include. A trailing comma in the `files` array is valid TOML.
 
-The paths above assume the standard config location. Relative include paths resolve from the TOML file containing them; shader paths resolve from the TOML file defining the preset. Any readable directory works, including `~/.config`; `/usr/share` is not required. Keep `effect.toml` with its `shader.glsl`, and retain any companion directory listed in its README.
+The paths above assume the standard config location. Relative include paths resolve from the TOML file containing them; shader paths resolve from the TOML file defining the preset. Any readable directory works, including `~/.config`; `/usr/share` is not required. Keep `effect.toml` with its GLSL files, and retain any companion directory listed in its README.
 
 Save the configuration to reload, then run:
 
@@ -183,6 +188,10 @@ curve = "linear"
 
 Use `effect = ""` to remove a custom animation selection. Set the event’s `enabled = false` to disable that transition entirely. Each animation README provides suitable events and timing.
 
+Use `backdrop_effect` in a window rule for [glass behind the client](backdrop/).
+Backdrops take a single preset name or `"off"`. They have no global selector.
+A window effect can still process the content above the glass.
+
 Window rules can select or disable border/window effects, and outputs can override the screen effect:
 
 ```toml
@@ -208,6 +217,7 @@ This reference covers the effect configuration supported by **upstream Umbriel
 checked on 2026-10-01 against its [effects documentation](https://github.com/noctalia-dev/umbriel/blob/2040758e5a33bed1fe5f56e830951346e13ed02f/docs/user/effects.md),
 [configuration parser](https://github.com/noctalia-dev/umbriel/blob/2040758e5a33bed1fe5f56e830951346e13ed02f/src/config/fields_effects.cpp),
 and [animation documentation](https://github.com/noctalia-dev/umbriel/blob/2040758e5a33bed1fe5f56e830951346e13ed02f/docs/user/animation.md).
+The backdrop and multipass additions below follow [Umbriel’s merged material API](https://github.com/noctalia-dev/umbriel/blob/8bcb9198460d33d676959b17755a4c0356aa8db7/docs/user/effects.md#material-passes).
 Pools and runtime selection need a build that includes those features; the
 collection's original minimum revision predates them.
 
@@ -217,7 +227,7 @@ There are three places to edit:
 | --- | --- |
 | Your Umbriel `config.toml` | Includes, effect selection, animation timing, decoration size, and theme colours. |
 | An effect's `effect.toml` | Its preset definition: drawing area, border speed, companion overlay, light, or cursor radius. |
-| An effect's `shader.glsl` | Visual details such as thickness, opacity, particle size, and colours. Each effect's README lists its controls and shipped values. |
+| An effect's GLSL files | Visual details such as thickness, opacity, particle size, and colours. Each effect's README lists its controls and shipped values. |
 
 The `config.toml` beside each shader is an activation example, not an additional
 file loaded by its preset. Edit your installed files. Preserve a personal copy
@@ -235,11 +245,11 @@ Umbriel defaults, which individual activation examples may override.
 | `screen` | `""`; screen preset or pool name | Selects a whole-output effect. Empty string clears the default. |
 | `cursor` | `""`; cursor preset or pool name | Selects the effect around the pointer. Empty string clears the default. |
 | `max_fps` | Integer `0`–`240`, default `0` | Caps frames requested by animated effects. Lower values reduce effect-driven rendering and smoothness, not animation speed. `0` follows output refresh. |
-| `in_capture` | `false` / `true`, default `false` | `true` includes window, screen, and cursor effects in screencopy/image-copy captures. Border effects are always included; export-dmabuf always captures the displayed frame. |
+| `in_capture` | `false` / `true`, default `false` | `true` includes backdrop, window, screen and cursor effects in screencopy and image-copy captures. Border effects are always included. |
 
-`[[window_rule]]` accepts `border_effect` and `window_effect`; an output table
-accepts `screen_effect`. Use a matching preset/pool name or `"off"` to disable
-that slot. The last matching window rule that sets a key wins. These settings
+`[[window_rule]]` accepts `border_effect`, `window_effect` and `backdrop_effect`.
+An output table accepts `screen_effect`. Choose a preset or use `"off"` to
+disable that slot. Border, window and screen selectors also accept pools. The last matching window rule that sets a key wins. These settings
 are independent of a border's companion `overlay`. See the
 [selection examples](#selecting-and-disabling-effects).
 
@@ -252,8 +262,11 @@ and cannot be `off` or contain `/`. Quote names containing a literal dot.
 
 | Key | Applies to | Umbriel default / range | Effect of changing it |
 | --- | --- | --- | --- |
-| `kind` | All | Required: `animation`, `border`, `window`, `screen`, `cursor` | Determines where the shader runs and its required entry point. Changing the name alone does not convert a shader to another kind. |
+| `kind` | All | Required: `animation`, `backdrop`, `border`, `window`, `screen`, `cursor` | Determines where the shader runs and its required entry point. Changing the name alone does not convert a shader to another kind. |
 | `shader` | All | No default; file path | Loads the GLSL file relative to the defining TOML file. Missing/unreadable source leaves the preset inert. Maximum source size is 256 KiB. |
+| `passes` | Backdrop, window | 1–8 ordered `{ shader = "file.glsl" }` tables | Replaces `shader`. Each file has the same entry point and 256 KiB limit. |
+| `backdrop_input` | Backdrop | Optional subtable | Sets native blur radius, blur passes, sampling padding and whether a translucent title bar shares the pane. See [Glass](backdrop/). |
+| `glass` | Backdrop | Optional subtable | Controls refraction, bezel, dispersion, highlight, outline and tint for shaders that read `umbriel_glass`. |
 | `palette` | All | `false` | Supplies theme colours. It changes appearance only if the shader reads the palette; otherwise it has no visual effect. |
 | `padding` | Border | Integer `0`–`1024`, default `0`, logical pixels | Reserves space outside the native ring. More room permits outward decoration; it does not automatically enlarge the artwork. Too little clips it. Keep a shader's `ring_padding` equal to this value. |
 | `speed` | Border | `0`–`10`, default `1.0` | Multiplies the border and attached overlay's time: `0.5` is half speed, `2` is double speed. `0` fixes time at zero. |
@@ -262,7 +275,7 @@ and cannot be `off` or contain `/`. Quote names containing a literal dot.
 | `radius` | Cursor | Integer `0`–`4096`, default `0`, logical pixels | Half-size of the square being shaded. `0` means the whole output. A smaller square may clip artwork; whether it also resizes the artwork depends on that shader's coordinates. |
 
 Only border presets accept `padding`, `speed`, `animated`, `overlay`, and
-`light`; only cursor presets accept `radius`. Window, screen, and animation
+`light`; only cursor presets accept `radius`. Screen and animation
 presets have just `kind`, `shader`, and `palette`. There is no generic TOML
 `opacity`, `strength`, `width`, custom-uniform, or parameter table in this API.
 
@@ -464,7 +477,7 @@ bioluminescence deliberately stays blue-green, controlled by `BIO_COLOUR`.
 ## Troubleshooting
 
 - **`unknown key effects`:** the file was read, but an older Umbriel build does not understand the preset API. Update/rebuild, then log out and back in. Moving the file cannot fix an unrecognised setting.
-- **`include not found` or unreadable shader:** check the path, and download both `effect.toml` and `shader.glsl`. Border dependencies must retain their relative directory layout.
+- **`include not found` or unreadable shader:** check the path, and download `effect.toml` and all its GLSL files. Border dependencies must retain their relative directory layout.
 - **Unknown preset or wrong kind:** check the selector against the effect’s README and make sure its definition is included.
 - **Duplicate preset:** remove the extra definition/include; do not load a bundled preset and its community copy under the same name.
 - **No visible change:** selecting the name is required. Borders need a focused, decorated, non-fullscreen, non-urgent window. Animation effects appear only during their event.
@@ -518,13 +531,14 @@ Use one top-level directory per kind and a lowercase kebab-case directory per ef
 
 ```text
 animation/<name>/
+backdrop/<name>/
 border/<name>/
 window/<name>/
 screen/<name>/
 cursor/<name>/
 ```
 
-Include `metadata.toml`, `shader.glsl`, `effect.toml`, a copyable `config.toml`, and a README with a preview, compatibility, tuning, cost, attribution, and license. A preset definition should not enable itself. Document any companion effects and use relative paths. Do not include personal keybinds, app assignments, machine paths, or binaries.
+Include `metadata.toml`, all GLSL passes, `effect.toml`, a copyable `config.toml`, and a README with a preview, compatibility, tuning, cost, attribution, and license. A preset definition should not enable itself. Document any companion effects and use relative paths. Do not include personal keybinds, app assignments, machine paths, or binaries.
 
 Submit new shaders and families with `publish = false`. Maintainers review and
 test them before approving `publish = true`. Unpublished files in this public
@@ -544,7 +558,7 @@ accessible graphics render device. Inspect the PNG and include it in your PR.
 See [preview-tool instructions](tools/README.md) for setup, animation options
 and limitations. The tool renders one preset per invocation.
 
-Shaders use GLSL ES 1.00 and the entry point for their kind: `vec4 animation(vec2 uv)`, `border`, `window`, `screen`, or `cursor`. Do not supply `#version`, `main`, or precision declarations. Return premultiplied RGBA. See the [Umbriel effect API](https://github.com/noctalia-dev/umbriel/blob/main/docs/user/effects.md) for uniforms and sampling semantics.
+Shaders use GLSL ES 1.00 and the entry point for their kind: `vec4 animation(vec2 uv)`, `backdrop`, `border`, `window`, `screen`, or `cursor`. Do not supply `#version`, `main`, or precision declarations. Return premultiplied RGBA. See the [Umbriel effect API](https://github.com/noctalia-dev/umbriel/blob/main/docs/user/effects.md) for uniforms and sampling semantics.
 
 Check config paths and GLSL compilation, then test the effect in a compositor, including both ends of animation events. Mark any untested behaviour honestly. Keep loops bounded and document previous-frame feedback and other expensive operations.
 

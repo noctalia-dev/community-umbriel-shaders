@@ -12,7 +12,7 @@ import tomllib
 import unittest
 from unittest.mock import Mock, patch
 
-from preview_client import Client, string, words
+from preview_client import Client, backdrop_pixels, string, words
 
 spec = importlib.util.spec_from_file_location('render_preview', Path(__file__).with_name('render-preview.py'))
 preview = importlib.util.module_from_spec(spec)
@@ -20,6 +20,34 @@ spec.loader.exec_module(preview)
 
 
 class PreviewTests(unittest.TestCase):
+    def test_backdrop_preview_selects_rule_and_reads_all_passes_in_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'effect.toml').write_text('[effects.preset.glass]\nkind = "backdrop"\n'
+                                           'passes = [{shader = "z.glsl"}, {shader = "a.glsl"}]')
+            for file in ('z.glsl', 'a.glsl'):
+                (root/file).touch()
+            definition, name, preset, shaders = preview.preset_info(root, None)
+            self.assertEqual(shaders, [root/'z.glsl', root/'a.glsl'])
+            config = tomllib.loads(preview.config_text(definition, name, preset, 640, 400, None, 1600))
+            self.assertNotIn('backdrop', config['effects'])
+            front, back = config['window_rule']
+            self.assertEqual(front['backdrop_effect'], 'glass')
+            self.assertNotIn('backdrop_effect', back)
+            self.assertNotEqual(front['match'], back['match'])
+
+    def test_backdrop_scene_contains_translucent_and_opaque_pixels(self):
+        foreground = backdrop_pixels(100, 64, False)
+        background = backdrop_pixels(100, 64, True)
+        self.assertEqual(len(foreground), 6400)
+        self.assertEqual(len(background), 6400)
+        self.assertTrue(all(pixel >> 24 == 255 for pixel in background))
+        self.assertGreater(len(set(background)), 10)
+        self.assertEqual(foreground[15*100+17] >> 24, 255)
+        self.assertTrue(0 < foreground[-1] >> 24 < 255)
+        for pixel in set(foreground):
+            self.assertTrue(all((pixel >> shift) & 255 <= pixel >> 24 for shift in (0, 8, 16)))
+
     def test_private_session_replaces_inherited_targets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -46,7 +74,7 @@ class PreviewTests(unittest.TestCase):
                 preview.preset_info(root, None)
             definition, name, preset, shader = preview.preset_info(root, 'two')
             self.assertEqual(name, 'two')
-            self.assertEqual(shader, root/'shader.glsl')
+            self.assertEqual(shader, [root/'shader.glsl'])
 
     def test_closing_only_animation_selects_closing_event(self):
         with tempfile.TemporaryDirectory() as directory:

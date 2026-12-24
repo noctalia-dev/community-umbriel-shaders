@@ -1,0 +1,12 @@
+[effects.preset."glass.ripple-drops"]
+kind = "backdrop"
+passes = [
+  { shader = "01-ripple-field.glsl" },
+  { shader = "02-ripple-glass.glsl" },
+]
+
+[effects.preset."glass.ripple-drops".backdrop_input]
+blur_radius = 4
+blur_passes = 3
+padding = 44
+include_title_bar = true

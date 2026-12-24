@@ -15,10 +15,13 @@ import subprocess
 import tempfile
 import tomllib
 
+from preset_sources import shader_paths
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--umbriel", default="umbriel", help="Umbriel executable")
+    parser.add_argument("--kind", help="Validate only one category and its combined includes")
     args = parser.parse_args()
     help_result = subprocess.run(
         [args.umbriel, "--help"], capture_output=True, text=True, check=True,
@@ -27,6 +30,10 @@ def main():
     validate_command = ["config", "validate"] if "config validate" in help_text else ["validate"]
     root = Path(__file__).resolve().parents[1]
     definitions = sorted(root.glob("*/*/effect.toml"))
+    if args.kind:
+        definitions = [path for path in definitions if path.parent.parent.name == args.kind]
+        if not definitions:
+            parser.error(f"No presets for kind {args.kind!r}")
     names = set()
     dependencies = set()
 
@@ -58,14 +65,15 @@ def main():
                 kind = preset["kind"]
                 if kind != directory.parent.name:
                     raise ValueError(f"Preset kind does not match directory: {definition}")
-                shader = (directory / preset["shader"]).resolve()
-                if not shader.is_relative_to(root) or not shader.is_file():
-                    raise ValueError(f"Missing shader: {shader}")
-                source = shader.read_text()
-                if not 0 < shader.stat().st_size <= 256 * 1024:
-                    raise ValueError(f"Invalid shader size: {shader}")
-                if not re.search(r"\bvec4\s+" + kind + r"\s*\(\s*vec2\s+", source):
-                    raise ValueError(f"Missing {kind} entry point: {shader}")
+                for ref in shader_paths(preset):
+                    shader = (directory / ref).resolve()
+                    if not shader.is_relative_to(directory) or not shader.is_file():
+                        raise ValueError(f"Missing shader: {shader}")
+                    source = shader.read_text()
+                    if not 0 < shader.stat().st_size <= 256 * 1024:
+                        raise ValueError(f"Invalid shader size: {shader}")
+                    if not re.search(r"\bvec4\s+" + kind + r"\s*\(\s*vec2\s+", source):
+                        raise ValueError(f"Missing {kind} entry point: {shader}")
             for required in ("README.md", "config.toml", "preview.png"):
                 if not (directory / required).is_file():
                     raise ValueError(f"Missing {directory / required}")

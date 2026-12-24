@@ -1,0 +1,9 @@
+publish = true
+name = "Rorschach Glass"
+description = "Mirrored pools of dark glass split and rejoin, bending the background along their rims."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/rorschach-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["psychedelic", "texture"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

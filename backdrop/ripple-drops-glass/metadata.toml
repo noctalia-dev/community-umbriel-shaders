@@ -1,0 +1,9 @@
+publish = true
+name = "Ripple Drops Glass"
+description = "Seven overlapping ripple patterns bend the scene into broad rings with pale blue crests."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/ripple-drops-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["water", "nature"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

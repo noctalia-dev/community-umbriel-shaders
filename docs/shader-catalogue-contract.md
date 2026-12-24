@@ -31,7 +31,7 @@ tags = ["minimal", "glow"]
 | `author`, `license` | Required attribution and licence identifier, preserving the original contribution. |
 | `notice_files` | Required nonempty list of repository-relative Markdown/text files containing applicable notices. |
 | `tags` | Optional descriptive tags from the reviewed vocabulary in `tools/catalogue.py`. |
-| `uses` | Supported global slots. Required for animations; persistent effects default to `effects.<kind>`. |
+| `uses` | Supported selectors. Animations require explicit uses. Backdrops use `window_rule.backdrop_effect`. Other persistent effects default to `effects.<kind>`. |
 | `role` | `effect` by default, or `companion` for an effect installed through another effect. |
 | `requirements.features` | Optional capability labels for rare breaking interface changes. |
 | `required_settings` | Required typed configuration values, such as workspace reveal style. Cannot select another effect. |
@@ -41,15 +41,45 @@ Effect IDs are their kind and directory, such as `cursor/glow`. Display names ca
 change without changing IDs. Keep published paths stable. Runtime preset names
 come from `effect.toml` and can differ from catalogue IDs.
 
-Valid kinds are `animation`, `border`, `cursor`, `screen` and `window`. Persistent
+Upstream kinds are `animation`, `backdrop`, `border`, `cursor`, `screen` and `window`. Global persistent
 uses are `effects.border`, `effects.cursor`, `effects.screen` and `effects.window`.
 Animation uses are `animation.windows_in`, `animation.windows_out`,
 `animation.windows_move`, `animation.workspaces`, `animation.overview`,
 `animation.scratchpad`, `animation.border`, `animation.dim_unfocused` and
 `animation.layers`. Declare only uses actually supported by the shader.
 
+### Rule-only destinations
+
+The `uses` entry names the rule table and its selector, separated by a dot.
+The supported rule-only destination is `window_rule.backdrop_effect`.
+
+```toml
+# backdrop/gentle-liquid-glass/metadata.toml
+uses = ["window_rule.backdrop_effect"]
+```
+
+List these presets for per-app selection even when `activation` is null.
+Install every file in `install_files`, include the effect's `effect.toml` once
+and set `backdrop_effect` to the record's `preset` in the user-selected
+`[[window_rule]]`. Preserve any independent `window_effect`. There is no
+`effects.backdrop` global selector.
+
+### Preset validation
+
+Backdrop `config.toml` examples include the preset and one `[[window_rule]]` with
+`match.app_id`, `backdrop_effect` and optional `blur_ignore_alpha`. The generator
+validates this example and emits `activation: null`. Show the example for manual
+setup. Never assign its example app ID to the user. Families may group these
+presets without selecting a default.
+
 The generator reads preset names, shader paths and dependencies from existing
 `effect.toml` files. Preset-relative includes keep their existing meaning.
+Window and backdrop presets can replace `shader` with `passes`, an ordered array
+of one to eight tables each containing only a `shader` path. Each file must
+belong to that effect and define the kind's entry point. The generator adds the
+`multipass` feature for these chains, `glass-backdrops` for `backdrop_input`
+and `liquid-glass` for the optional `glass` table. Pass order comes from
+`effect.toml`. The sorted `install_files` list includes each file once.
 Metadata paths are relative to the repository root. There is no duplicated
 shader manifest or executable installation hook.
 
@@ -143,7 +173,7 @@ from the dependency closure, and an optional derived `activation`. They have no
 `path`; `preview` contains two null fields, and `readme` and `config_example` are
 null. Clients use the member records for those assets.
 
-`install_files` contains an effect's own preset, shader and notices. Installation
+`install_files` contains an effect's own preset, all its GLSL sources and notices. Installation
 must also traverse its `dependencies`. `files` includes presentation assets too,
 so downloading every file in that map is unnecessary for applying one shader.
 Shared paths occur once. Arrays and object output have deterministic ordering;

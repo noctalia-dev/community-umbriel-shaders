@@ -1,0 +1,9 @@
+publish = true
+name = "Flame Tendril Glass"
+description = "Amber and red flames flicker along the bottom edge and refract the scene as they climb."
+author = "Barrulus"
+license = "MIT"
+notice_files = ["LICENSES/Barrulus-MIT.txt", "backdrop/flame-tendril-glass/README.md"]
+uses = ["window_rule.backdrop_effect"]
+tags = ["fire", "glow"]
+tested_on = ["1.1.0 (PR #1233 review build, b723d8b8710e-dirty)"]

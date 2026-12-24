@@ -1,0 +1,12 @@
+[effects.preset."glass.gentle-liquid"]
+kind = "backdrop"
+passes = [
+  { shader = "01-blur-x.glsl" },
+  { shader = "02-lens.glsl" },
+]
+
+[effects.preset."glass.gentle-liquid".backdrop_input]
+blur_radius = 0
+blur_passes = 3
+padding = 6
+include_title_bar = true

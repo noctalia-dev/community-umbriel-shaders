@@ -1,0 +1,12 @@
+[effects.preset."glass.rainfall"]
+kind = "backdrop"
+passes = [
+  { shader = "01-rain-field.glsl" },
+  { shader = "02-rain-glass.glsl" },
+]
+
+[effects.preset."glass.rainfall".backdrop_input]
+blur_radius = 4
+blur_passes = 3
+padding = 44
+include_title_bar = true

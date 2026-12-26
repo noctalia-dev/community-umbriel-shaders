@@ -1,0 +1,18 @@
+# Merge into ~/.config/umbriel/config.toml; do not duplicate existing tables.
+[include]
+files = ["shaders/community/animation/focus/effect.toml"]
+
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+effect = "focus"
+duration_ms = 1500
+curve = "easeinout"
+
+[animation.windows_out]
+enabled = true
+effect = "focus"
+duration_ms = 1500
+curve = "easeinout"

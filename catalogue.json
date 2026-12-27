@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "3b373b2a04a1976ca434c41a808c27726f07e41b"
+    "revision": "cafcacd85f3a0eb2d76ef8821df807e1da53c5e4"
   },
   "feature_definitions": {
     "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",

@@ -39,7 +39,8 @@ vec4 animation(vec2 uv) {
     float t = umbriel_direction > 0.0 ? umbriel_clamped_progress
                                       : 1.0 - umbriel_clamped_progress;
     float alpha = focus_ease_cubic(t);
-    if (alpha <= 0.0) return vec4(0.0);
+    // Skip the blur while the window is too faint to see.
+    if (alpha < 0.001) return vec4(0.0);
     float radius = BLUR_RADIUS * (1.0 - focus_ease_sine(t));
     // Below a fraction of a pixel, use the untouched window so it ends exactly sharp.
     vec4 color = radius < 0.1 ? umbriel_sample(uv) : focus_blur(uv, radius);

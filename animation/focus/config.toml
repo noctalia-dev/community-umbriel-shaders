@@ -8,11 +8,11 @@ enabled = true
 [animation.windows_in]
 enabled = true
 effect = "focus"
-duration_ms = 1500
-curve = "easeinout"
+duration_ms = 500
+curve = "linear"
 
 [animation.windows_out]
 enabled = true
 effect = "focus"
-duration_ms = 1500
-curve = "easeinout"
+duration_ms = 500
+curve = "linear"

@@ -22,19 +22,26 @@ enabled = true
 [animation.windows_in]
 enabled = true
 effect = "focus"
-duration_ms = 1500
-curve = "easeinout"
+duration_ms = 500
+curve = "linear"
 
 [animation.windows_out]
 enabled = true
 effect = "focus"
-duration_ms = 1500
-curve = "easeinout"
+duration_ms = 500
+curve = "linear"
 ```
 
 Append the include path to your existing `files` array and merge selectors into existing tables. [`config.toml`](config.toml) contains the same example.
 
-The example uses a slow focus pull. The shader also applies its own easing, so `easeinout` softens the start and end further. For the original Burn-My-Windows timing, use `duration_ms = 500` and `curve = "linear"`.
+The example uses the original Burn-My-Windows timing. The shader applies its own easing, so `linear` is the best starting point. Other timings to try:
+
+| Variation | Opening | Closing | Curve |
+| --- | --- | --- | --- |
+| Snappier | `350` ms | `250` ms | `"linear"` |
+| Cinematic focus pull | `1500` ms | `1500` ms | `"easeinout"` |
+
+`easeinout` adds a second easing on top of the shader's, so with the cinematic timing an opening window stays invisible for roughly the first quarter of the animation.
 
 ## Shader controls
 
@@ -49,7 +56,7 @@ Save and reload; see [reloading edits](../../README.md#reloading-edits). The [co
 
 ## Differences from the original
 
-The easing inside the shader matches the original. The example timing is slower and eased again by the `easeinout` curve, and the default blur radius is larger (80 instead of 50). The blur is a new Gaussian-weighted 64-sample spiral instead of Burn-My-Windows' shared helper, which uses 15 directions with 3 steps each by default. The radius is in logical pixels, the upstream settings are GLSL constants, and output uses premultiplied alpha.
+The easing inside the shader and the example timing match the original. The default blur radius is larger (80 instead of 50). The blur is a new Gaussian-weighted 64-sample spiral instead of Burn-My-Windows' shared helper, which uses 15 directions with 3 steps each by default. The radius is in logical pixels, the upstream settings are GLSL constants, and output uses premultiplied alpha.
 
 ## Compatibility and cost
 

@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "cafcacd85f3a0eb2d76ef8821df807e1da53c5e4"
+    "revision": "580e47bff5edfb814cd1902e8d2463dd63dce31e"
   },
   "feature_definitions": {
     "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
@@ -1071,6 +1071,65 @@
           "animation.windows_out.curve": "linear",
           "animation.windows_out.duration_ms": 1100,
           "animation.windows_out.effect": "flame-grilled",
+          "animation.windows_out.enabled": true
+        }
+      }
+    },
+    {
+      "id": "animation/focus",
+      "path": "animation/focus",
+      "name": "Focus",
+      "description": "Opening windows fade in from a soft blur and come into focus; closing windows blur out and fade away.",
+      "author": "Justin Garza",
+      "license": "GPL-3.0-or-later",
+      "notice_files": [
+        "LICENSES/BurnMyWindows-GPL-3.0-or-later.txt",
+        "animation/focus/README.md"
+      ],
+      "tags": [
+        "minimal"
+      ],
+      "role": "effect",
+      "kind": "animation",
+      "preset": "focus",
+      "uses": [
+        "animation.windows_in",
+        "animation.windows_out"
+      ],
+      "dependencies": [],
+      "families": [],
+      "requirements": {
+        "features": [
+          "preset-effects"
+        ]
+      },
+      "required_settings": {},
+      "tested_on": [],
+      "install_files": [
+        "LICENSES/BurnMyWindows-GPL-3.0-or-later.txt",
+        "animation/focus/README.md",
+        "animation/focus/effect.toml",
+        "animation/focus/shader.glsl"
+      ],
+      "preview": {
+        "image": "animation/focus/preview.png",
+        "animation": null
+      },
+      "readme": "animation/focus/README.md",
+      "config_example": "animation/focus/config.toml",
+      "activation": {
+        "include": [
+          "animation/focus/effect.toml"
+        ],
+        "settings": {
+          "animation.enabled": true,
+          "animation.windows_in.curve": "linear",
+          "animation.windows_in.duration_ms": 500,
+          "animation.windows_in.effect": "focus",
+          "animation.windows_in.enabled": true,
+          "animation.windows_out.curve": "linear",
+          "animation.windows_out.duration_ms": 500,
+          "animation.windows_out.effect": "focus",
           "animation.windows_out.enabled": true
         }
       }
@@ -12652,6 +12711,26 @@
     "animation/focus-ring-pulse/shader.glsl": {
       "bytes": 258,
       "sha256": "dd999565738d86e0fae8f3295a76d324d9b7609ebfbb98f4aed533362b21cdf7"
+    },
+    "animation/focus/README.md": {
+      "bytes": 3381,
+      "sha256": "33c80b25f68b33ea073f45b653c121a4f7ba607f7080e0aacf75ee050bebe607"
+    },
+    "animation/focus/config.toml": {
+      "bytes": 357,
+      "sha256": "9154dbf8445ea4beb21e235ccfb732f855281236d80accb2c722ac2df4c01dd2"
+    },
+    "animation/focus/effect.toml": {
+      "bytes": 67,
+      "sha256": "f2788feeda92519ae9ca0efa05c405c69078e61a3ec6e6f963cd4a9e650343ef"
+    },
+    "animation/focus/preview.png": {
+      "bytes": 53399,
+      "sha256": "ac58c0a82d558e16c832efecb7c12bba38707b120a3b5f60bda26c8374a60b88"
+    },
+    "animation/focus/shader.glsl": {
+      "bytes": 1879,
+      "sha256": "0daa25568596e32e56f6867dbf9f95dfeb2c0faf4f30b5733eba27df793e36e5"
     },
     "animation/fractal-bloom/README.md": {
       "bytes": 2013,

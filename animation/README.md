@@ -43,6 +43,7 @@ The ten bold slot experiments below are unpublished (`publish = false`). Use loc
 | <img src="reveal/preview.png" width="160" alt="reveal preview"> | [reveal](reveal/) | A bundled opening and closing reveal animation. |
 | <img src="squash/preview.png" width="160" alt="squash preview"> | [squash](squash/) | A bundled squash deformation for window movement. |
 | <img src="tv-glitch/preview.png" width="160" alt="tv-glitch preview"> | [tv-glitch](tv-glitch/) | A CRT switching on and off: glitching noise bands, then a collapse to a line and a dot. Ported from Burn-My-Windows. |
+| <img src="focus/preview.png" width="160" alt="Focus preview"> | [focus](focus/) | Opening windows fade in from a blur and come into focus; closing windows blur out and fade away. Ported from Burn-My-Windows. |
 | <img src="water-conjure/preview.png" width="160" alt="water-conjure preview"> | [water-conjure](water-conjure/) | A drop lands, a water column rises, and a foamy frame fills inward; closing reverses into a puddle. |
 | <img src="water-splash/preview.png" width="160" alt="water-splash preview"> | [water-splash](water-splash/) | A water-drop impact seen from above, intended for closing windows. |
 | <img src="wobbly-lifecycle/preview.png" width="160" alt="wobbly-lifecycle preview"> | [wobbly-lifecycle](wobbly-lifecycle/) | Elastic-sheet deformation for opening and closing windows. |

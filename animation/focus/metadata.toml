@@ -1,0 +1,8 @@
+publish = false
+name = "Focus"
+description = "Opening windows fade in from a soft blur and come into focus; closing windows blur out and fade away."
+author = "Justin Garza"
+license = "GPL-3.0-or-later"
+notice_files = ["LICENSES/BurnMyWindows-GPL-3.0-or-later.txt", "animation/focus/README.md"]
+uses = ["animation.windows_in", "animation.windows_out"]
+tags = ["minimal"]

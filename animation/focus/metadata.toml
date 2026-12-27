@@ -1,4 +1,4 @@
-publish = false
+publish = true
 name = "Focus"
 description = "Opening windows fade in from a soft blur and come into focus; closing windows blur out and fade away."
 author = "Justin Garza"

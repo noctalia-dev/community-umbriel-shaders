@@ -4,3 +4,4 @@ shader = "shader.glsl"
 padding = 24
 speed = 1.0
 animated = true
+palette = true

@@ -6,6 +6,8 @@ const float BULB_SPACING = 28.0; // Approximate logical pixels between bulbs.
 const float INTENSITY = 0.95; // 0..1, total artwork opacity.
 const float TWINKLE = 0.28; // 0..1, gentle variation; zero gives steady lights.
 const bool WARM_WHITE = false; // true gives a warm-white-only string.
+const bool USE_PALETTE = flase; // true, pallet set by umbriel; false, orignal r/g/w
+const float WARMTH = 0.0; // 0.0 = pure accent, 1.0 = warmer colour tempeture  
 const float TAU = 6.28318530718;
 
 float fl_offset(float borderWidth) { return min(borderWidth * 0.5, 3.0) + 2.0; }
@@ -17,6 +19,12 @@ vec4 fl_radii(vec2 clientSize, float borderWidth) {
 float fl_length(vec2 clientSize, float borderWidth) {
     vec2 size = clientSize + 2.0 * fl_offset(borderWidth);
     return 2.0 * (size.x + size.y) - (2.0 - 1.57079632679) * dot(fl_radii(clientSize, borderWidth), vec4(1.0));
+}
+
+vec3 shift_temp(vec3 c) {
+    // Warm: boost R, reduce B. Cool: the reverse.
+    vec3 tint = mix(vec3(1.0), vec3(1.12, 1.0, 0.82), WARMTH);
+    return c * tint;
 }
 
 // Rounded arclength gives the local wisps an even scale through corners.
@@ -123,9 +131,19 @@ vec4 border(vec2 uv) {
         float phase = id*2.399963;
         float breath = 1.0-clamp(TWINKLE,0.0,1.0)*
             (0.5+0.5*sin(umbriel_time*1.4+phase));
-        vec3 colour = vec3(1.0,0.09,0.045);
-        if (mod(id,3.0)>0.5) colour = vec3(0.12,0.92,0.31);
-        if (mod(id,3.0)>1.5 || WARM_WHITE) colour = vec3(1.0,0.73,0.32);
+		vec3 accent = USE_PALETTE && umbriel_palette_count > 0
+            ? umbriel_palette_at(0.0).rgb
+			: vec3(1.0, 0.09, 0.045);
+		vec3 second = USE_PALETTE && umbriel_palette_count > 0
+			? umbriel_palette_at(0.5).rgb
+			: vec3(0.12, 0.92, 0.31);   
+		vec3 warm   = USE_PALETTE && umbriel_palette_count > 0
+			? mix(accent, vec3(1.0, 0.97, 0.82), WARMTH)
+			: vec3(1.0, 0.73, 0.32);
+		vec3 colour = accent;
+		if (mod(id, 3.0) > 0.5) colour = second;
+		if (mod(id, 3.0) > 1.5 || WARM_WHITE) colour = warm;
+		colour = shift_temp(colour);   
         vec2 bulb = p-vec2(0.0,5.6);
         float halo = exp(-dot(bulb,bulb)/46.0)*0.26*breath;
         result = fl_over(result,colour,halo);

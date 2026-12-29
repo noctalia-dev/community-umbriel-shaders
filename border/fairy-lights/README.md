@@ -26,6 +26,8 @@ Edit constants near the top of [shader.glsl](shader.glsl):
 | `TWINKLE` | `0.28` | Gentle brightness variation, from 0 to 1; zero gives steady lights. |
 | `WARM_WHITE` | `false` | Set `true` to use warm white for every bulb. |
 | `PADDING` | `24.0` | Allocation constant; keep equal to preset `padding`. Keep 24 for the current artwork. |
+| `USE_PALETTE` | `false` | Set `true` to use umbriels pallet as colour source for the bulbs. |
+| `WARMTH` | `0.0` | Adjust the colour temperature to make it warmer and more cozy. |
 
 The preset's `speed` controls twinkle rate; `animated = false` freezes it.
 These are supported border settings in [effect.toml](effect.toml). The seasonal

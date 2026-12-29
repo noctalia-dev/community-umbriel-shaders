@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "580e47bff5edfb814cd1902e8d2463dd63dce31e"
+    "revision": "faf0a424946d3bdb03df797b0dd7a5eea9ea95a4"
   },
   "feature_definitions": {
     "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
@@ -14245,16 +14245,16 @@
       "sha256": "09906afdaab289f8c3c811eb6c264f0f3449789d903848d6f3d03b01f006c213"
     },
     "border/fairy-lights/README.md": {
-      "bytes": 3406,
-      "sha256": "6708d1201a9d072cc932c9a25f102da13d1336a2c195ec177ea2be28707c8bdf"
+      "bytes": 3588,
+      "sha256": "9de3e8e1b7f382497d2bc02519fe6df4a376a24857e6826693ca89da4b18c77f"
     },
     "border/fairy-lights/config.toml": {
       "bytes": 117,
       "sha256": "504a83b85eba93f271d7aa14a731b248c9c6ee75ffb112a5385eaf1265de285b"
     },
     "border/fairy-lights/effect.toml": {
-      "bytes": 122,
-      "sha256": "8d4cd2da7d19fc190b59f825775af474cf1aa5a3ee269a6303174c4b3aaf7a76"
+      "bytes": 137,
+      "sha256": "f4dadcf9a69b48cd548597000ea229f57f0566e474f264634f0482a22aabf344"
     },
     "border/fairy-lights/preview.gif": {
       "bytes": 282499,
@@ -14265,8 +14265,8 @@
       "sha256": "98fc76d6772c4316aea1cf7e0b2909b55c61a7d7d0ba4c57fca573b7a0d42a0d"
     },
     "border/fairy-lights/shader.glsl": {
-      "bytes": 7217,
-      "sha256": "042914a713139d3660296e43870d6002f86e3f000a1fe74beee48f2a556109c2"
+      "bytes": 7908,
+      "sha256": "c11472e4baa92e7b87032cd66ed4be040fc45558056127a3e03514e1b952a7db"
     },
     "border/flowering-vine/README.md": {
       "bytes": 6459,

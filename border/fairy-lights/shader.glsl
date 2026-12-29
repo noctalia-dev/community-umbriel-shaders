@@ -6,8 +6,8 @@ const float BULB_SPACING = 28.0; // Approximate logical pixels between bulbs.
 const float INTENSITY = 0.95; // 0..1, total artwork opacity.
 const float TWINKLE = 0.28; // 0..1, gentle variation; zero gives steady lights.
 const bool WARM_WHITE = false; // true gives a warm-white-only string.
-const bool USE_PALETTE = true; // false: original red/green/warm-white   
-const float WARMTH = 1.0; // 0.0 = pure accent, 1.0 = full warm white   
+const bool USE_PALETTE = flase; // true, pallet set by umbriel; false, orignal r/g/w
+const float WARMTH = 0.0; // 0.0 = pure accent, 1.0 = warmer colour tempeture  
 const float TAU = 6.28318530718;
 
 float fl_offset(float borderWidth) { return min(borderWidth * 0.5, 3.0) + 2.0; }

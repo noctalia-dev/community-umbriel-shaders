@@ -137,10 +137,9 @@ vec4 border(vec2 uv) {
 		vec3 second = USE_PALETTE && umbriel_palette_count > 0
 			? umbriel_palette_at(0.5).rgb
 			: vec3(0.12, 0.92, 0.31);   
-		vec3 warm = mix(accent, vec3(1.0, 0.97, 0.82), 0.65);
-		// vec3 warm = USE_PALETTE && umbriel_palette_count > 0
-		// 		? umbriel_palette_at(0.75).rgb
-		// 		: vec3(0.12, 0.92, 0.31);   
+		vec3 warm   = USE_PALETTE && umbriel_palette_count > 0
+			? mix(accent, vec3(1.0, 0.97, 0.82), WARMTH)
+			: vec3(1.0, 0.73, 0.32);
 		vec3 colour = accent;
 		if (mod(id, 3.0) > 0.5) colour = second;
 		if (mod(id, 3.0) > 1.5 || WARM_WHITE) colour = warm;

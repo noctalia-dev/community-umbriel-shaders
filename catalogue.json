@@ -3,7 +3,7 @@
   "draft": false,
   "source": {
     "repository": "https://github.com/noctalia-dev/community-umbriel-shaders",
-    "revision": "faf0a424946d3bdb03df797b0dd7a5eea9ea95a4"
+    "revision": "dbe2bf417a0d4ef3ad0796c34f40e8a833005a16"
   },
   "feature_definitions": {
     "glass-backdrops": "Backdrop shaders with shared native blur and title-bar inputs (Umbriel #1232).",
@@ -14266,7 +14266,7 @@
     },
     "border/fairy-lights/shader.glsl": {
       "bytes": 7908,
-      "sha256": "c11472e4baa92e7b87032cd66ed4be040fc45558056127a3e03514e1b952a7db"
+      "sha256": "66910683456b91cfaa58312cb291d2cfe5fa62d91f93cd9f2273df7ce67d7989"
     },
     "border/flowering-vine/README.md": {
       "bytes": 6459,
